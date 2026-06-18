@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio — Control de Calidad de Software</title>
+<style>
+  :root {
+    --color-bg: #f8fafc;
+    --color-card: #ffffff;
+    --color-primary: #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-text: #1e293b;
+    --color-text-light: #64748b;
+    --color-border: #e2e8f0;
+    --color-trap-bg: #fff7ed;
+    --color-trap-border: #ea580c;
+    --color-trap-text: #9a3412;
+    --color-def-bg: #eff6ff;
+    --color-def-border: #2563eb;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  nav.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 24px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  nav.sidebar h2 {
+    color: #fff;
+    font-size: 1.05rem;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #334155;
+  }
+  nav.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+    transition: background 0.15s;
+  }
+  nav.sidebar a:hover { background: #1e293b; color: #fff; }
+  nav.sidebar .unit-num {
+    display: inline-block;
+    width: 20px;
+    color: #60a5fa;
+    font-weight: 700;
+  }
+
+  /* Main content */
+  main {
+    flex: 1;
+    padding: 40px 48px 80px;
+    max-width: 880px;
+  }
+
+  header.page-header { margin-bottom: 36px; }
+  header.page-header h1 {
+    font-size: 1.9rem;
+    color: var(--color-primary-dark);
+    margin: 0 0 8px;
+  }
+  header.page-header p { color: var(--color-text-light); margin: 0; }
+
+  section.unit {
+    margin-bottom: 56px;
+    padding-top: 8px;
+    scroll-margin-top: 16px;
+  }
+  section.unit h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary-dark);
+    border-bottom: 3px solid var(--color-primary);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  section.unit h3 {
+    font-size: 1.12rem;
+    color: var(--color-text);
+    margin: 28px 0 10px;
+  }
+  section.unit p { line-height: 1.65; margin: 0 0 12px; }
+  section.unit ul, section.unit ol { line-height: 1.65; margin: 0 0 14px; padding-left: 22px; }
+  section.unit li { margin-bottom: 6px; }
+  strong { color: var(--color-text); }
+
+  .def-box {
+    background: var(--color-def-bg);
+    border-left: 4px solid var(--color-def-border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  .def-box strong { color: var(--color-primary-dark); }
+
+  .trap-box {
+    background: var(--color-trap-bg);
+    border-left: 4px solid var(--color-trap-border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 0.93rem;
+  }
+  .trap-box .trap-label {
+    display: block;
+    font-weight: 700;
+    color: var(--color-trap-text);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 0.9rem;
+  }
+  table.compare th, table.compare td {
+    border: 1px solid var(--color-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.compare th {
+    background: #f1f5f9;
+    color: var(--color-primary-dark);
+  }
+
+  .toc-jump {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+  }
+  a.back-top { color: var(--color-primary); text-decoration: none; font-size: 0.85rem; }
+  a.back-top:hover { text-decoration: underline; }
+
+  .glossary dt { font-weight: 700; color: var(--color-primary-dark); margin-top: 10px; }
+  .glossary dd { margin: 2px 0 0; color: var(--color-text-light); }
+
+  /* Widgets interactivos del examen real */
+  .qa-interactive .options { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .qa-interactive .option-btn {
+    display: block; text-align: left; padding: 10px 14px;
+    border: 2px solid var(--color-border); border-radius: 8px;
+    background: #f8fafc; color: var(--color-text); font-size: 0.92rem;
+    cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+  }
+  .qa-interactive .option-btn:hover:not(:disabled) { border-color: var(--color-primary); background: #eaf1ff; }
+  .qa-interactive .option-btn:disabled { cursor: default; }
+  .qa-interactive .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .qa-interactive .option-btn.incorrect { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .qa-interactive .option-check {
+    display: block; padding: 10px 14px;
+    border: 2px solid var(--color-border); border-radius: 8px;
+    background: #f8fafc; color: var(--color-text); font-size: 0.92rem;
+    cursor: pointer; transition: all 0.15s ease; user-select: none;
+  }
+  .qa-interactive .option-check:hover:not(.locked) { border-color: var(--color-primary); background: #eaf1ff; }
+  .qa-interactive .option-check.selected { border-color: var(--color-primary); background: #eff6ff; }
+  .qa-interactive .option-check.locked { cursor: default; }
+  .qa-interactive .option-check.check-correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .qa-interactive .option-check.check-incorrect { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .qa-interactive .option-check.check-missed { background: #fef3c7; border-color: #b45309; color: #78350f; }
+  .qa-interactive .confirm-btn {
+    margin-top: 4px; align-self: flex-start;
+    background: var(--color-primary); color: #fff; border: none;
+    padding: 9px 18px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .qa-interactive .confirm-btn:hover:not(:disabled) { background: var(--color-primary-dark); }
+  .qa-interactive .confirm-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .qa-interactive .feedback { margin-top: 8px; font-weight: 600; font-size: 0.88rem; min-height: 18px; }
+  .qa-interactive .feedback.correct-text { color: #16a34a; }
+  .qa-interactive .feedback.incorrect-text { color: #dc2626; }
+  .qa-interactive .qa-exp { margin-top: 8px; }
+  .qa-exp-hidden { display: none; }
+
+  ol.qa-list { padding-left: 22px; margin: 0 0 8px; }
+  ol.qa-list > li { margin-bottom: 22px; }
+  .qa-question { font-weight: 600; margin: 0 0 8px; }
+  ul.qa-options { list-style: lower-alpha; padding-left: 22px; margin: 0 0 10px; }
+  ul.qa-options li { margin-bottom: 4px; color: var(--color-text-light); }
+  ul.qa-options li.qa-opt-correct { color: #15803d; font-weight: 600; }
+  ul.qa-options li.qa-opt-correct em { font-style: normal; font-weight: 700; }
+  .qa-exp {
+    font-size: 0.88rem; color: var(--color-text-light);
+    background: #f8fafc; border-left: 3px solid var(--color-border);
+    padding: 8px 12px; border-radius: 4px; margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    nav.sidebar { width: 100%; height: auto; position: relative; }
+    main { padding: 28px 20px 60px; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <h2>Control de Calidad — Índice</h2>
+  <a href="#u1"><span class="unit-num">1</span>Fundamentos de Calidad</a>
+  <a href="#u2"><span class="unit-num">2</span>Principios y Planificación</a>
+  <a href="#u3"><span class="unit-num">3</span>Casos de Prueba y Técnicas</a>
+  <a href="#u4"><span class="unit-num">4</span>Tipos de Prueba y Suites</a>
+  <a href="#u5"><span class="unit-num">5</span>Testing Exploratorio</a>
+  <a href="#u6"><span class="unit-num">6</span>Rendimiento y Casos Especiales</a>
+  <a href="#u7"><span class="unit-num">7</span>Arquitectura y APIs</a>
+  <a href="#u8"><span class="unit-num">8</span>Metodologías y Ciclo de Vida</a>
+  <a href="#u9"><span class="unit-num">9</span>Gestión de Defectos</a>
+  <a href="#examen-real"><span class="unit-num">★</span>Examen real (20/11/2025)</a>
+  <a href="#glosario"><span class="unit-num">·</span>Glosario rápido</a>
+</nav>
+
+<main>
+  <header class="page-header">
+    <h1>Guía de Estudio — Control de Calidad de Software</h1>
+    <p>Repaso conceptual de las 9 unidades del taller, con foco en los pares de conceptos que más se confunden en los exámenes de opción múltiple.</p>
+  </header>
+
+  <!-- UNIDAD 1 -->
+  <section class="unit" id="u1">
+    <h2>1. Fundamentos de Calidad</h2>
+
+    <h3>¿Qué es la calidad?</h3>
+    <p>Es el conjunto de propiedades inherentes a un objeto que le confieren capacidad para satisfacer necesidades implícitas o explícitas. Tres ideas clave que se repiten en el material:</p>
+    <ul>
+      <li>Permite <strong>comparar</strong> distintos productos del mismo tipo asignándoles un valor en base a propiedades medibles (seguridad, performance, usabilidad).</li>
+      <li>Es <strong>subjetiva</strong>: depende de quién la evalúa.</li>
+      <li>Es <strong>temporal</strong>: lo que hoy es calidad, en un año puede no serlo.</li>
+    </ul>
+
+    <h3>Error, Defecto y Falla</h3>
+    <div class="def-box">Es una cadena causal cronológica: una persona comete un <strong>error</strong> (equivocación humana) → el error introduce un <strong>defecto</strong> en el código → cuando el sistema ejecuta ese código, el defecto provoca la <strong>falla</strong> (el comportamiento visible incorrecto).</div>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      No son sinónimos y el orden no se invierte. Nunca es "la falla causa el defecto" ni "el defecto causa el error".
+    </div>
+
+    <h3>QA vs QC</h3>
+    <table class="compare">
+      <tr><th>QA (Quality Assurance)</th><th>QC (Quality Control)</th></tr>
+      <tr><td>Proactivo</td><td>Reactivo</td></tr>
+      <tr><td>Proceso continuo</td><td>Ocurre al final del desarrollo</td></tr>
+      <tr><td>Enfocado en procesos</td><td>Enfocado en el producto final</td></tr>
+      <tr><td>Prevención de defectos</td><td>Detección y corrección de defectos</td></tr>
+      <tr><td>Todo el equipo involucrado</td><td>Responsabilidad principal de los testers</td></tr>
+      <tr><td>Impacto a largo plazo</td><td>Impacto inmediato</td></tr>
+      <tr><td>No implica ejecutar el software necesariamente</td><td>Se trabaja sobre el producto ejecutándose</td></tr>
+    </table>
+
+    <h3>El testing dentro del proceso de desarrollo</h3>
+    <p>Tres actividades fundamentales: tener un <strong>plan de pruebas</strong>, definir y gestionar <strong>datos de prueba</strong>, y <strong>automatizar pruebas</strong>.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Corregir el código es tarea de Desarrollo, no de Testing. Desplegar a producción es una actividad de Operaciones/Release. Ninguna de las dos es una de las 3 actividades fundamentales del testing.
+    </div>
+
+    <h3>Modelos de calidad</h3>
+    <p>Tres enfoques complementarios (no excluyentes):</p>
+    <ul>
+      <li><strong>Calidad a nivel de proceso</strong>: se centra en el momento inicial (necesidades, requerimientos, diseño); evalúa cada etapa para minimizar riesgos en fases posteriores.</li>
+      <li><strong>Calidad a nivel de producto</strong>: modelo McCall, evalúa el producto final.</li>
+      <li><strong>Calidad de uso</strong>: potencia la experiencia del usuario (UX) — eficacia, productividad, seguridad y satisfacción.</li>
+    </ul>
+
+    <h3>Normas ISO</h3>
+    <p>ISO 9126 (retirada) → evolucionó a ISO 25000 (SQuaRE). ISO 9001 se centra en satisfacción del cliente y mejora continua. ISO 15504 mide madurez de procesos y organización.</p>
+    <p>Principios medibles de gestión de calidad según ISO: enfoque en el cliente, liderazgo, compromiso con las personas, enfoque basado en procesos, mejora continua, decisiones basadas en evidencia, gestión de relaciones.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Despliegue continuo" es una práctica DevOps, NO uno de los 7 principios ISO.
+    </div>
+
+    <h3>Roles en Testing</h3>
+    <table class="compare">
+      <tr><th>Rol</th><th>Foco</th></tr>
+      <tr><td>Test Analyst (tester manual)</td><td>Proceso y técnicas de testing, pensamiento crítico, detección y registro de bugs</td></tr>
+      <tr><td>Automation Tester</td><td>POO, Git, POM, APIs, scripts de automatización</td></tr>
+      <tr><td>Test Engineer</td><td>Crea herramientas que ayudan a los procesos de testing</td></tr>
+      <tr><td>SDET</td><td>Hace desarrollo de software Y pruebas; foco en CI/CD y eficiencia de todo el SDLC/STLC</td></tr>
+      <tr><td>Performance / Security / Mobile / UX / ETL Tester</td><td>Especializaciones sobre la base de Test Analyst o Automation Tester</td></tr>
+    </table>
+        <h3>Preguntas de repaso (8)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">Hacemos calidad de software porque consideramos al software:</p>
+        <ul class="qa-options">
+          <li>Un programa para realizar una tarea específica</li>
+          <li class="qa-opt-correct">Un objeto, con valor, con características que satisfacen una necesidad de quien lo consuma <em>(correcta)</em></li>
+          <li>Una aplicación que sirve para resolver un problema</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La calidad se define como el conjunto de propiedades inherentes a un objeto que le confieren capacidad de satisfacer necesidades. El software se aborda como objeto, como cosa con valor y como producto. Las opciones A y C son definiciones funcionales que carecen del enfoque formal de gestión de calidad.</p>
+      </li>
+      <li>
+        <p class="qa-question">La relación entre Error, Falla y Defecto es la siguiente:</p>
+        <ul class="qa-options">
+          <li>Son lo mismo, es decir, son sinónimos</li>
+          <li class="qa-opt-correct">Una persona comete un error, el error introduce un defecto, que finalmente causa la falla del software <em>(correcta)</em></li>
+          <li>La falla es causada por una persona, que por error introduce un defecto</li>
+          <li>Las fallas causan defectos por errores cometidos por las personas</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son una cadena causal cronológica: la persona comete un error humano → ese error introduce un defecto en el código → cuando el sistema ejecuta ese código, el defecto causa la falla visible. Las opciones C y D invierten la causa-efecto; la A es incorrecta porque son etapas distintas.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de estas opciones son correctas acerca de la calidad del software:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Es una característica que nos permite comparar distintas cosas del mismo tipo <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Es Subjetiva <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Depende del momento <em>(correcta)</em></li>
+          <li>Depende de los estándares definidos por el negocio</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La calidad permite comparar productos asignándoles un valor en base a propiedades medibles (A), es subjetiva porque varía según el usuario (B), y es temporal porque lo que hoy es calidad puede no serlo mañana (C). La opción D no figura en la teoría como característica definitoria; la calidad se basa en propiedades inherentes al objeto, no en estándares de negocio.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál de los siguientes representan principios medibles de la calidad del software de acuerdo a la norma ISO?</p>
+        <ul class="qa-options">
+          <li>Enfoque del cliente, liderazgo de equipos, despliegue continuo, mejora basada en corrección de errores</li>
+          <li>Enfoque del negocio, despliegue continuo, gestión del tiempo, toma de decisiones basada en intereses del cliente</li>
+          <li class="qa-opt-correct">Enfoque del cliente, liderazgo, mejora continua, mejora basada en evidencia <em>(correcta)</em></li>
+          <li>Enfoque del cliente, gestión de recursos humanos, mejora basada en evidencia, enfoque basado en procesos de gestión de personas</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los 7 principios ISO son: enfoque en el cliente, liderazgo, compromiso con las personas, enfoque basado en procesos, mejora continua, toma de decisiones basada en evidencia y gestión de relaciones. A y B incluyen 'despliegue continuo', que es una práctica DevOps, no un principio ISO. D inventa 'gestión de recursos humanos' como categoría.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná la descripción correcta sobre Quality Assurance (QA):</p>
+        <ul class="qa-options">
+          <li>Se trabaja sobre el producto de software ejecutándose</li>
+          <li>Su responsabilidad principal recae en los testers y tiene un impacto inmediato</li>
+          <li class="qa-opt-correct">Es Proactivo, enfocado en procesos y en la prevención de defectos <em>(correcta)</em></li>
+          <li>Es Reactivo, ocurre al final del desarrollo y se enfoca en el producto final</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> QA es proactivo, continuo, enfocado en procesos y en prevenir defectos; involucra a todo el equipo y tiene impacto a largo plazo. Las opciones A, B y D describen exactamente el Control de Calidad (QC): trabaja sobre el producto en ejecución, tiene impacto inmediato y es reactivo.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles son las tres actividades fundamentales que el material identifica como parte del testing dentro del proceso de desarrollo de software?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Tener un plan de pruebas <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Definir y gestionar datos de pruebas <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Automatizar pruebas <em>(correcta)</em></li>
+          <li>Corregir el código fuente detectado con errores</li>
+          <li>Desplegar el producto a producción</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El material señala tres actividades fundamentales del testing dentro del proceso de desarrollo: tener un plan de pruebas, definir y gestionar datos de pruebas, y automatizar pruebas. 'Corregir el código' es responsabilidad del equipo de desarrollo, no una actividad de testing. 'Desplegar a producción' es una actividad de operaciones/release, no del proceso de testing en sí.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál de los siguientes roles de testing se describe como aquel que realiza tanto desarrollo de software como pruebas, con foco en hacer más eficiente todo el SDLC y STLC, y conocimientos de herramientas de CI/CD?</p>
+        <ul class="qa-options">
+          <li>Test Analyst</li>
+          <li>Automation Tester</li>
+          <li class="qa-opt-correct">SDET (Software Development Engineer in Test) <em>(correcta)</em></li>
+          <li>Test Engineer</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El SDET realiza desarrollo de software y pruebas a la vez, con foco en CI/CD, cultura DevOps y eficiencia de todo el ciclo de vida (SDLC y STLC). El Test Analyst es el tester manual enfocado en proceso y técnicas de testing sin necesariamente programar. El Automation Tester se enfoca en escribir scripts de automatización (POO, POM, APIs) pero no se define como quien hace desarrollo de software en general. El Test Engineer crea herramientas que ayudan a los procesos de testing, pero no se define como quien hace desarrollo de software de producto.</p>
+      </li>
+      <li>
+        <p class="qa-question">Según los distintos enfoques de los Modelos de Calidad de Software vistos en el curso, ¿cuál de las siguientes afirmaciones es correcta?</p>
+        <ul class="qa-options">
+          <li>La Calidad de Uso se centra en las primeras etapas del ciclo de vida: necesidades del usuario, requerimientos y diseño</li>
+          <li class="qa-opt-correct">La Calidad a nivel de proceso evalúa cada etapa del ciclo de vida para minimizar riesgos en fases posteriores <em>(correcta)</em></li>
+          <li>La Calidad a nivel de producto se basa exclusivamente en encuestas de satisfacción posteriores al lanzamiento</li>
+          <li>Los tres enfoques (proceso, producto y uso) son excluyentes entre sí y no pueden aplicarse en conjunto</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La Calidad a nivel de proceso centra la atención en el momento inicial del ciclo de vida (necesidades, requerimientos, diseño) y cada etapa se evalúa para minimizar riesgos en fases posteriores. La opción A describe erróneamente a la Calidad de Uso, que en realidad se enfoca en potenciar la experiencia del usuario (UX): eficacia, productividad, seguridad y satisfacción. La C es falsa: la Calidad a nivel de producto usa modelos como McCall, no solo encuestas. La D es falsa: el material presenta los tres enfoques como complementarios, no excluyentes.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u1">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 2 -->
+  <section class="unit" id="u2">
+    <h2>2. Principios y Planificación</h2>
+
+    <h3>Los 7 principios del testing</h3>
+    <ul>
+      <li>La prueba exhaustiva es imposible.</li>
+      <li>La prueba temprana ahorra tiempo y dinero.</li>
+      <li>Los defectos se <strong>agrupan</strong> (no se aíslan ni se dispersan).</li>
+      <li>La prueba depende del contexto.</li>
+      <li>La prueba muestra la presencia de defectos, nunca su ausencia.</li>
+      <li>La ausencia de errores es una falacia.</li>
+      <li>La paradoja del pesticida (usar siempre las mismas pruebas deja de encontrar errores nuevos).</li>
+    </ul>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Los errores tienden a estar aislados" es FALSO — el principio real es que se agrupan/concentran en ciertos módulos.
+    </div>
+
+    <h3>Niveles de prueba (no confundir con tipos ni técnicas)</h3>
+    <div class="def-box">Los 4 <strong>niveles</strong> de prueba son: Componente, Integración, Sistema y Aceptación. Cada nivel crece junto con el código y tiene sus propias "bases de prueba" y "objeto de prueba".</div>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Caja blanca / caja negra" son <strong>técnicas</strong>, no niveles. "Automatizadas / exploratorias" son prácticas metodológicas, no niveles.
+    </div>
+
+    <h3>Actividades del proceso de pruebas</h3>
+    <p>Planificación → Análisis → Diseño → Implementación → Ejecución → Compleción → Seguimiento y Control.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Ojo: el examen de la cohorte 2024 daba como correcta la versión corta (Planificación, Análisis, Diseño, Ejecución, Compleción), mientras que el examen más reciente (2025) exige también "Seguimiento y Control" e "Implementación" en la respuesta. Si tu parcial es reciente, incluí las 7 fases completas. "Desplegar a producción" NUNCA es una fase del proceso de pruebas, eso es operaciones/release.
+    </div>
+
+    <h3>Plan de Pruebas: qué entra y qué no</h3>
+    <table class="compare">
+      <tr><th>SÍ es parte del Plan de Pruebas</th><th>NO es parte del Plan de Pruebas</th></tr>
+      <tr><td>Definir alcance, objetivos y riesgos</td><td>Escribir los casos de prueba (es fase de Diseño)</td></tr>
+      <tr><td>Decidir qué se prueba, quién prueba y con qué recursos</td><td>Ejecutar los casos de prueba (es fase de Ejecución)</td></tr>
+      <tr><td>Documentación y nivel de detalle de reportes</td><td>Definir el conjunto de pruebas a automatizar (no figura como actividad explícita del plan)</td></tr>
+      <tr><td>Definir el calendario de pruebas</td><td></td></tr>
+      <tr><td>Definir el presupuesto de pruebas</td><td></td></tr>
+    </table>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      El presupuesto de pruebas SÍ es parte del Plan de Pruebas según el examen oficial — no lo descartes como distractor.
+    </div>
+
+    <h3>Independencia de los probadores</h3>
+    <table class="compare">
+      <tr><th>Ventajas</th><th>Desventajas</th></tr>
+      <tr><td>Encuentran diferentes tipos de fallos (perspectiva distinta)</td><td>Los desarrolladores pueden desentenderse de la calidad</td></tr>
+      <tr><td>Verifican, cuestionan y refutan suposiciones del desarrollo</td><td>Dificultad de acceso a información del equipo</td></tr>
+      <tr><td></td><td>Pueden ser cuello de botella / feedback tardío</td></tr>
+    </table>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Cuestionar y refutar suposiciones" aparece en el examen tanto como ventaja real — cuidado con distractores que la listan como desventaja.
+    </div>
+
+    <h3>Prueba basada en riesgos</h3>
+    <p>Analiza lo que puede salir mal, determina qué riesgos tratar y elabora planes de contingencia.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Reduce la <strong>probabilidad</strong> de un evento adverso, no su impacto.
+    </div>
+        <h3>Preguntas de repaso (11)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">Indicá cuáles de estos enunciados corresponden a principios de la prueba:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">La prueba exhaustiva es imposible <em>(correcta)</em></li>
+          <li class="qa-opt-correct">La prueba temprana ahorra tiempo y dinero <em>(correcta)</em></li>
+          <li>La prueba temprana no siempre permite ahorrar tiempo y dinero</li>
+          <li class="qa-opt-correct">La ausencia de errores es una falacia <em>(correcta)</em></li>
+          <li>Los errores tienden a estar aislados</li>
+          <li>Los errores ocurren en todos los ambientes en que se realizan las pruebas</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los 7 principios del testing incluyen: prueba exhaustiva imposible (A), prueba temprana ahorra tiempo y dinero (B), y ausencia de errores es una falacia (D). La C contradice al principio B. La E es incorrecta: los defectos se AGRUPAN, no se aíslan. La F no es un principio oficial.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná todos los enunciados que representan principios fundamentales de la prueba de software:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">La prueba exhaustiva es imposible <em>(correcta)</em></li>
+          <li>Los defectos suelen encontrarse diseminados por todas las funcionalidades de la aplicación</li>
+          <li class="qa-opt-correct">La prueba temprana ahorra tiempo y dinero <em>(correcta)</em></li>
+          <li class="qa-opt-correct">La prueba depende del contexto <em>(correcta)</em></li>
+          <li class="qa-opt-correct">La prueba muestra la presencia de defectos, nunca su ausencia <em>(correcta)</em></li>
+          <li>La ausencia de errores es una garantía total de calidad</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son principios oficiales: prueba exhaustiva imposible (A), prueba temprana ahorra (C), depende del contexto (D), muestra presencia no ausencia (E). La B contradice el principio de 'agrupamiento de defectos' (se concentran, no se dispersan). La F contradice el principio de que la ausencia de errores es una falacia.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuál de este conjunto de opciones representan algunos objetivos de la prueba:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Evaluar productos de trabajo, Prevenir defectos, Verificar el cumplimiento de los requisitos especificados, reducir el nivel de riesgo de fallos en producción <em>(correcta)</em></li>
+          <li>Evaluar el código del software, corregir defectos, verificar el cumplimiento de los requisitos especificados, reducir el nivel de riesgo de fallos en producción</li>
+          <li>Evaluar productos de trabajo, proporcionar feedback para nuevos desarrollos dentro del software que se está probando, verificar el cumplimiento de los requisitos especificados, reducir el nivel de riesgo de fallos en producción</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los objetivos del testing incluyen evaluar productos de trabajo, prevenir defectos, verificar requisitos y reducir riesgo de fallos. La B incluye 'corregir defectos', que es tarea del equipo de desarrollo, no del testing. La C menciona 'feedback para nuevos desarrollos', que no figura como objetivo principal en la teoría.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de los siguientes son niveles de prueba:</p>
+        <ul class="qa-options">
+          <li>Prueba de caja blanca, prueba de caja negra, pruebas asociadas al cambio</li>
+          <li class="qa-opt-correct">Prueba de sistema, prueba de aceptación, prueba de componente, prueba de integración <em>(correcta)</em></li>
+          <li>Pruebas automatizadas, pruebas de componente, pruebas de sistema, pruebas exploratorias</li>
+          <li>Pruebas unitarias, pruebas automatizadas, pruebas de caja blanca</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los 4 niveles de prueba son: componente, integración, sistema y aceptación; cada uno acompaña el crecimiento del código. La A describe tipos de prueba y técnicas. Las opciones C y D mezclan niveles con prácticas (automatización, exploratoria) que son pilares metodológicos, no niveles.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuál de las siguientes son algunas actividades del proceso de pruebas:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Planificación, Análisis, diseño, Ejecución, compleción, Seguimiento y Control, Implementación <em>(correcta)</em></li>
+          <li>Ejecución de producto desplegado, Implementación de producto en ambiente productivo, despliegue de producto</li>
+          <li>Planificación de historias de usuario, análisis de requerimientos del cliente, diseño de casos de prueba, automatización de pruebas</li>
+          <li>Planificación, Ejecución, compleción, Implementación, despliegue de producto a ambiente de pruebas, análisis del feedback luego de las pruebas de aceptación</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Según el examen oficial del curso, las actividades del proceso de pruebas son: Planificación, Análisis, Diseño, Implementación, Ejecución, Compleción, y Seguimiento y Control. La B describe actividades de operaciones/release (desplegar a producción), no del proceso de pruebas. La C mezcla actividades de gestión del proyecto (historias de usuario, requerimientos del cliente). La D agrega 'despliegue a ambiente de pruebas' y 'análisis de feedback de aceptación', que no figuran como fases formales del proceso.</p>
+      </li>
+      <li>
+        <p class="qa-question">Algunas de las actividades que se definen en un plan de pruebas son:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Definir el alcance, objetivos y riesgos <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Decidir qué se prueba, quién prueba y recursos para llevar adelante las pruebas <em>(correcta)</em></li>
+          <li>Escribir los casos de prueba de las historias de usuario</li>
+          <li class="qa-opt-correct">Definir el presupuesto de pruebas <em>(correcta)</em></li>
+          <li>Definir el conjunto de pruebas que deben automatizarse</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Según el examen oficial del curso, el plan define alcance/objetivos/riesgos (A), quién prueba con qué recursos (B) y también el presupuesto de pruebas (D). La C corresponde a la fase de Diseño, no de planificación. La E no figura como actividad explícita del plan en el material.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná algunas de las actividades que son parte de la elaboración del Plan de Pruebas:</p>
+        <ul class="qa-options">
+          <li>Ejecución de casos de prueba</li>
+          <li class="qa-opt-correct">Definir alcance, objetivos y riesgos <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Documentación y nivel de detalle de los reportes asociados a las pruebas <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Definir calendario de pruebas <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El plan incluye: definir alcance/objetivos/riesgos (B), establecer lineamientos de reportes (C) y organizar el calendario (D). La A (ejecución de casos) pertenece a la fase de Ejecución, que es posterior e independiente de la planificación.</p>
+      </li>
+      <li>
+        <p class="qa-question">Las desventajas de la prueba independiente son las siguientes:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Los desarrolladores no se ocupan de la calidad, ya que el momento de probar es mucho después de su desarrollo <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Dificultad de acceso a información importante <em>(correcta)</em></li>
+          <li>Probadores independientes verifican, cuestionan y refutan suposiciones hechas durante el desarrollo</li>
+          <li class="qa-opt-correct">Feedback tardío <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las desventajas son: riesgo de que los devs se desentiendan de la calidad (A), dificultad de acceso a información del equipo (B) y retroalimentación tardía (D). La C (verificar y refutar suposiciones) es una VENTAJA de la independencia, no una desventaja.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná las opciones que representan un beneficio de la independencia de los probadores:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Encuentran diferentes tipos de fallos <em>(correcta)</em></li>
+          <li>Probadores independientes pueden ser cuello de botella</li>
+          <li>Falta de colaboración entre equipos y feedback tardío</li>
+          <li class="qa-opt-correct">Verifican, cuestionan y refutan suposiciones hechas durante el desarrollo <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los beneficios son: perspectiva distinta que detecta errores que el autor no ve (A), y capacidad de cuestionar objetivamente suposiciones del desarrollo (D). Las opciones B (cuello de botella) y C (falta de colaboración, feedback tardío) son clasificadas explícitamente como DESVENTAJAS de la independencia.</p>
+      </li>
+      <li>
+        <p class="qa-question">La prueba basada en riesgos:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Analiza lo que puede salir mal <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Elabora planes de contingencia <em>(correcta)</em></li>
+          <li>Organiza actividades cuando un riesgo previsto se concreta</li>
+          <li class="qa-opt-correct">Determina los riesgos detectados a tratar <em>(correcta)</em></li>
+          <li>No analiza riesgos potenciales, y se ocupa solamente de la funcionalidad especificada</li>
+          <li>Tiende a reducir el impacto de un evento adverso</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La prueba basada en riesgos: analiza lo que puede salir mal (A), determina cuáles riesgos tratar (D) y elabora planes de contingencia (B). La C describe ejecutar un plan post-incidente, no una característica del enfoque. La E es lo opuesto al concepto. La F es incorrecta: las pruebas reducen la PROBABILIDAD de un evento adverso, no su impacto.</p>
+      </li>
+      <li>
+        <p class="qa-question">Según el material de Testing Ágil, ¿qué significa que 'Test conduce el desarrollo' como principio del testing ágil?</p>
+        <ul class="qa-options">
+          <li>Las pruebas se ejecutan únicamente después de finalizado todo el desarrollo del producto</li>
+          <li class="qa-opt-correct">Al testear durante el proceso de desarrollo, el test condiciona y orienta el avance del desarrollo <em>(correcta)</em></li>
+          <li>Los testers deciden qué funcionalidades se desarrollan antes que el equipo de negocio</li>
+          <li>El desarrollo y el testing son actividades completamente independientes entre sí</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El principio establece que el testeo continuo orienta y condiciona cómo avanza el desarrollo del producto. La opción A describe el enfoque tradicional secuencial, que es justamente lo que el testing ágil evita. La C exagera el rol del tester, atribuyéndole decisiones de negocio que no le corresponden. La D contradice directamente el principio: en testing ágil, desarrollo y testing están fuertemente integrados, no son independientes.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u2">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 3 -->
+  <section class="unit" id="u3">
+    <h2>3. Casos de Prueba y Técnicas</h2>
+
+    <h3>Estructura de un caso de prueba</h3>
+    <div class="def-box">Al <strong>diseñar</strong> un caso de prueba se define: título, objetivo, precondiciones, paso a paso y resultado esperado.</div>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      El "resultado obtenido" y los "defectos asociados" se registran durante la <strong>ejecución</strong> (Test Run), no se completan al diseñar el caso.
+    </div>
+
+    <h3>Técnicas de Caja Negra</h3>
+    <ul>
+      <li><strong>Partición de equivalencia</strong>: divide los datos de entrada válidos en grupos que producen la misma salida, eligiendo un representante por grupo.</li>
+      <li><strong>Valores frontera</strong>: extiende la partición probando específicamente los límites de cada grupo.</li>
+      <li><strong>Tabla de decisión</strong>: documenta reglas de negocio para probar combinaciones.</li>
+      <li><strong>Casos de uso</strong>: evalúa la interacción entre <strong>Actores</strong> (quien inicia la acción) y <strong>Sujetos</strong> (el sistema/componente).</li>
+    </ul>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Cobertura de sentencia" es caja blanca (mira el código), no caja negra. "Prueba exploratoria ad hoc" es una técnica basada en la experiencia, no caja negra formal.
+    </div>
+
+    <h3>¿Para qué sirven las técnicas de prueba?</h3>
+    <p>Permiten escribir la cantidad de casos necesarios para abarcar la mayor cobertura posible en un número finito y representativo de pruebas (porque la prueba exhaustiva es imposible).</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      NO sirven para "encontrar la mayor cantidad de errores" — esa idea contradice la paradoja del pesticida. Tampoco sirven principalmente para "documentar la funcionalidad".
+    </div>
+
+    <h3>Datos de prueba</h3>
+    <p>El software puede ser funcionalmente correcto, pero los datos incorrectos pueden hacerlo fallar. Se recomienda infraestructura exclusiva para pruebas y datos generables por scripts (no necesariamente datos reales de producción).</p>
+        <h3>Preguntas de repaso (8)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">Indicá los datos que debe tener un caso de prueba:</p>
+        <ul class="qa-options">
+          <li>Título descriptivo de la prueba, objetivo de la prueba, criticidad, severidad</li>
+          <li>Título, Precondiciones, paso a paso, resultado esperado, resultado obtenido</li>
+          <li class="qa-opt-correct">Título descriptivo de la prueba, objetivo de la prueba, Precondiciones, paso a paso, resultado esperado <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Un caso de prueba contiene: título, objetivo, precondiciones, paso a paso y resultado esperado. La A incluye criticidad/severidad, que pertenecen a un Reporte de Defecto. La B incluye 'resultado obtenido', que se registra durante la ejecución, no al diseñar el caso.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles de los siguientes son elementos que estructuran un Caso de Prueba detallado?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Título <em>(correcta)</em></li>
+          <li>Resultados Obtenidos</li>
+          <li>Defectos asociados</li>
+          <li>Presupuesto estimado</li>
+          <li class="qa-opt-correct">Resultados Esperados <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Paso a paso <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La estructura del caso de prueba incluye: título (A), paso a paso (F) y resultados esperados (E). Los 'resultados obtenidos' (B) y 'defectos asociados' (C) se registran durante la ejecución (Test Run), no al diseñar el caso. El 'presupuesto' (D) pertenece al Plan de Pruebas.</p>
+      </li>
+      <li>
+        <p class="qa-question">La partición de equivalencia y el análisis de valores frontera son:</p>
+        <ul class="qa-options">
+          <li>Técnicas de prueba de caja blanca</li>
+          <li class="qa-opt-correct">Técnicas de prueba de caja negra <em>(correcta)</em></li>
+          <li>Técnicas de prueba basadas en la experiencia</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Ambas son técnicas de caja negra: evalúan entradas y salidas sin mirar el código interno. La partición divide datos en grupos con el mismo comportamiento; los valores frontera prueban los límites de esas particiones. La caja blanca prueba la estructura interna del código; las técnicas basadas en experiencia dependen de la intuición del tester.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles de las siguientes son técnicas de prueba de Caja Negra?</p>
+        <ul class="qa-options">
+          <li>Prueba exploratoria Ad Hoc</li>
+          <li>Cobertura de Sentencia</li>
+          <li class="qa-opt-correct">Tabla de decisión <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Valores Frontera <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Partición de equivalencia <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Casos de uso <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son técnicas de Caja Negra: tabla de decisión (C), valores frontera (D), partición de equivalencia (E) y casos de uso (F). La Cobertura de Sentencia (B) es Caja Blanca (analiza el código). La prueba Ad Hoc (A) es una técnica basada en la experiencia, no caja negra formal.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál es el objetivo principal de la técnica de Partición de Equivalencia?</p>
+        <ul class="qa-options">
+          <li>Documentar reglas de negocio para probar combinaciones</li>
+          <li>Considerar valores mínimos y máximos</li>
+          <li class="qa-opt-correct">Dividir los datos de entrada válidos en particiones que producen la misma salida <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La Partición de Equivalencia divide los datos de entrada en grupos donde todos los valores producen el mismo comportamiento, permitiendo elegir un solo representante por partición. La A describe la Tabla de Decisión. La B describe el Análisis de Valores Frontera, que es una extensión de la partición.</p>
+      </li>
+      <li>
+        <p class="qa-question">La prueba de casos de uso se centra en las interacciones entre dos elementos clave. ¿Cuáles son?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Actores <em>(correcta)</em></li>
+          <li>Valores mínimos y máximos de secuencias</li>
+          <li>Sentencias ejecutables del código</li>
+          <li class="qa-opt-correct">Sujetos <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La prueba de casos de uso evalúa las interacciones entre Actores (usuarios, hardware externo u otros sistemas que inician la acción) y Sujetos (el sistema o componente al que se aplica el caso de uso). La B describe valores frontera. La C describe cobertura de sentencia (caja blanca).</p>
+      </li>
+      <li>
+        <p class="qa-question">Aplicar técnicas de prueba nos permite:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Escribir la cantidad de casos de prueba necesarios para poder abarcar la mayor cantidad de pruebas posibles <em>(correcta)</em></li>
+          <li>Documentar la funcionalidad a fondo</li>
+          <li>Encontrar la mayor cantidad de errores</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las técnicas nacen del principio de que la prueba exhaustiva es imposible: permiten diseñar un número finito y representativo de casos que maximicen la cobertura en el tiempo disponible. La B (documentar funcionalidad) es tarea de especificaciones y manuales. La C (encontrar más errores por cantidad) contradice el principio de la paradoja del pesticida.</p>
+      </li>
+      <li>
+        <p class="qa-question">Con respecto a la definición y gestión de datos de pruebas, ¿qué afirmación es correcta?</p>
+        <ul class="qa-options">
+          <li>La infraestructura exclusiva para pruebas es innecesaria</li>
+          <li>El éxito de las pruebas no depende de la utilización de datos correctos</li>
+          <li>Los datos de prueba deben ser siempre datos reales de producción</li>
+          <li class="qa-opt-correct">El software puede ser funcionalmente correcto, pero los datos incorrectos pueden hacerlo fallar <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El material establece textualmente que 'el software puede ser funcionalmente correcto, pero los datos pueden hacerlo fallar'. La A es incorrecta: se recomienda infraestructura exclusiva para pruebas. La B es incorrecta: el éxito depende mucho de datos correctos. La C es incorrecta: los datos de prueba se pueden generar con scripts, no necesariamente son datos reales.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u3">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 4 -->
+  <section class="unit" id="u4">
+    <h2>4. Tipos de Prueba y Suites</h2>
+
+    <h3>Clasificación de tipos de prueba</h3>
+    <p>Funcional / No funcional / Caja Blanca / Asociada al cambio.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Caja negra" no es un tipo, es una técnica de diseño. "Pruebas de componente" o "automatizadas" no son tipos, son nivel y práctica respectivamente.
+    </div>
+
+    <h3>No funcionales</h3>
+    <p>Evalúan CÓMO de bien se comporta el sistema: usabilidad, performance (carga, concurrencia, tiempos), seguridad.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Los "requerimientos funcionales del usuario" pertenecen a pruebas Funcionales (el QUÉ), no a las No Funcionales.
+    </div>
+
+    <h3>Test Run vs Test Suite</h3>
+    <div class="def-box"><strong>Test Run</strong>: conjunto de casos que se ejecutan en un período de tiempo determinado (selección estratégica, no al azar).<br><strong>Test Suite</strong>: agrupación permanente de casos relacionados.</div>
+
+    <h3>Tipos de Suites</h3>
+    <table class="compare">
+      <tr><th>Suite</th><th>Qué contiene</th></tr>
+      <tr><td>Funcionalidad</td><td>Casos de una función específica</td></tr>
+      <tr><td>Regresión</td><td>Todos los casos del producto, para detectar regresiones tras cambios</td></tr>
+      <tr><td>Smoke</td><td>Subconjunto crítico de la Regresión, con casos de distintas funcionalidades</td></tr>
+      <tr><td>Performance</td><td>Casos de rendimiento</td></tr>
+    </table>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Smoke es subconjunto de Regresión, nunca al revés. Smoke toca <strong>varias</strong> funcionalidades distintas, no se limita a una sola. La Regresión excluye los casos extremos/de borde difíciles de reproducir, por lo que no contiene el 100% de cada suite de funcionalidad.
+    </div>
+        <h3>Preguntas de repaso (6)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">Indicá cuál de los siguientes corresponde a la clasificación completa de tipos de prueba:</p>
+        <ul class="qa-options">
+          <li>Funcional, Automatizadas, Pruebas de componente</li>
+          <li>Funcional, No funcional, de Caja Negra, Asociada al cambio</li>
+          <li class="qa-opt-correct">Funcional, No funcional, de Caja Blanca, Asociada al cambio <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los 4 tipos de prueba son: Funcional (QUÉ hace el sistema), No funcional (CÓMO DE BIEN), Caja Blanca (estructura interna/código) y Asociada al cambio (confirmación y regresión). La A incluye 'componente' (nivel, no tipo) y 'automatizadas' (práctica ágil). La B reemplaza Caja Blanca por Caja Negra, que es una técnica de diseño, no un tipo.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles de las siguientes son características del sistema evaluadas por las pruebas no funcionales?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Usabilidad <em>(correcta)</em></li>
+          <li>Requerimientos funcionales del usuario</li>
+          <li class="qa-opt-correct">Performance (carga, concurrencia, tiempos de respuesta) <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Seguridad <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las pruebas no funcionales evalúan CÓMO DE BIEN se comporta el sistema: usabilidad (A), performance como carga/concurrencia/tiempos (C) y seguridad (D). Los 'requerimientos funcionales del usuario' (B) son el objeto de las Pruebas Funcionales, que evalúan el QUÉ hace el sistema.</p>
+      </li>
+      <li>
+        <p class="qa-question">Una Test Run es:</p>
+        <ul class="qa-options">
+          <li>Un conjunto de casos de prueba seleccionados al azar de la suite de regresión</li>
+          <li>Un conjunto de casos de prueba de una funcionalidad determinada</li>
+          <li class="qa-opt-correct">Un conjunto de casos de prueba que van a ser ejecutados en un periodo de tiempo determinado <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Una Test Run es una ejecución particular en el tiempo de un conjunto de casos seleccionados estratégicamente según los cambios del nuevo desarrollo. La A es incorrecta: no son al azar. La B describe una Test Suite de funcionalidad, que es una agrupación permanente, no una ejecución temporal.</p>
+      </li>
+      <li>
+        <p class="qa-question">Las Suites de Prueba (Test Suites) agrupan casos de prueba relacionados. ¿Qué tipos de suites se mencionaron en el curso?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Funcionalidad <em>(correcta)</em></li>
+          <li>Integración</li>
+          <li class="qa-opt-correct">Regresión <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Smoke <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Performance <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las 4 suites son: Funcionalidad (casos de una función específica), Regresión (todos los casos del producto para detectar regresiones), Smoke (subconjunto crítico de la regresión) y Performance (casos de rendimiento). La Integración (B) es un Nivel de Prueba, no un tipo de suite.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de estas afirmaciones son verdaderas:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">La suite de smoke es un subconjunto de la suite de regresión <em>(correcta)</em></li>
+          <li>La suite de regresión es un subconjunto de la suite de smoke</li>
+          <li>La suite de cada funcionalidad es un subconjunto de la suite de regresión</li>
+          <li>La suite de smoke contiene casos de prueba de una sola funcionalidad</li>
+          <li class="qa-opt-correct">La suite de smoke contiene algunos casos de prueba de cada funcionalidad <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El Smoke es un subconjunto de la Regresión (A) y cubre casos críticos de DISTINTAS funcionalidades (E). La B invierte la relación. La C es incorrecta: la regresión excluye los casos extremos y de borde difíciles de reproducir, por lo que no contiene TODA la suite de cada funcionalidad. La D contradice a E: el Smoke toca varias funciones, no una sola.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál es el objetivo principal de la Suite de Pruebas de Regresión?</p>
+        <ul class="qa-options">
+          <li>Verificar solo los caminos felices y no felices críticos del producto, asegurando que sigan funcionando</li>
+          <li>Probar casos de prueba extremos o de borde que son difíciles de reproducir</li>
+          <li>Documentar la ejecución de cada caso de prueba con captura de imágenes</li>
+          <li class="qa-opt-correct">Detección temprana de errores luego de aplicar mejoras, cambios o agregados <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La suite de Regresión garantiza que el producto funciona como se espera luego de cambios o mejoras, permitiendo detección temprana de errores. La A describe la suite de Smoke (subconjunto). La B describe lo opuesto: la regresión excluye los casos extremos difíciles de reproducir. La C es una actividad de la fase de Ejecución, no el objetivo de una suite.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u4">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 5 -->
+  <section class="unit" id="u5">
+    <h2>5. Testing Exploratorio</h2>
+
+    <div class="def-box">Definición de Cem Kaner (1983): un estilo que enfatiza fuertemente la <strong>libertad personal y la responsabilidad del tester</strong> como individuo. Permite, simultáneamente, conocer la aplicación, encontrar errores y definir casuística para pruebas futuras.</div>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      No es un proceso secuencial ("documentar primero, testear después") — eso es justamente el enfoque tradicional que el testing exploratorio evita.
+    </div>
+
+    <h3>¿Cuándo es útil?</h3>
+    <p>Cuando hay especificaciones escasas o inadecuadas, como complemento a técnicas formales, y bajo presión de tiempo.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      NO es la estrategia principal cuando el software ya está completamente documentado y estable — ahí ganan las técnicas formales.
+    </div>
+
+    <h3>Los 3 estilos</h3>
+    <ul>
+      <li><strong>Ad-hoc</strong>: exploración libre, sin orden ni cobertura planificada; los caminos no recorridos se pierden.</li>
+      <li><strong>Basado en estrategias</strong>: potenciado por técnicas formales (ej. partición de equivalencia).</li>
+      <li><strong>Basado en sesiones</strong>: estructurado en sesiones con misión definida.</li>
+    </ul>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Mapas mentales" es una herramienta auxiliar, no un cuarto estilo. No confundir Ad-hoc (libre, sin técnicas formales) con Basado en estrategias (sí usa técnicas formales).
+    </div>
+        <h3>Preguntas de repaso (5)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">¿Cuál de estas frases es la más apropiada para definir testing exploratorio?</p>
+        <ul class="qa-options">
+          <li>El testing exploratorio permite reportar bugs a medida que navegamos por la aplicación, y no se generan más acciones adicionales</li>
+          <li class="qa-opt-correct">El testing exploratorio es un tipo de testing que permite a la vez conocer la aplicación, encontrar errores y definir casuística para futuras pruebas <em>(correcta)</em></li>
+          <li>El testing exploratorio es la acción de conocer una aplicación a partir de las historias de usuario y definir la casuística para las pruebas posteriores</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El testing exploratorio integra simultáneamente: aprender la aplicación, encontrar errores y definir casuística para pruebas futuras. La A omite el aprendizaje y la generación de casuística. La C propone una secuencia (documentar primero, ejecutar después), que es exactamente el enfoque tradicional que la exploración rechaza.</p>
+      </li>
+      <li>
+        <p class="qa-question">Según la definición de Cem Kaner (1983), ¿qué aspectos enfatiza el Testing Exploratorio?</p>
+        <ul class="qa-options">
+          <li>La ejecución automática de pruebas predefinidas</li>
+          <li>La estricta adhesión a la documentación formal</li>
+          <li>El reporte exclusivo de caminos no recorridos</li>
+          <li class="qa-opt-correct">La libertad personal y la responsabilidad del tester <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Kaner definió el testing exploratorio como 'un estilo que enfatiza fuertemente la libertad personal y la responsabilidad del tester como individuo'. La A es lo opuesto (requiere diseño previo). La B es incorrecta porque brilla precisamente cuando la documentación escasea. La C describe un riesgo del estilo Ad-hoc, no el énfasis de la definición.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿En qué situaciones es útil el Testing Exploratorio?</p>
+        <ul class="qa-options">
+          <li>Cuando el software está completamente documentado y es estable</li>
+          <li class="qa-opt-correct">Cuando hay especificaciones escasas o inadecuadas <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Cuando se requiere un complemento a técnicas de prueba más formales <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Cuando existen presiones en el tiempo para realizar las pruebas <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El testing exploratorio es útil cuando hay especificaciones escasas (B), como complemento a pruebas formales (C) y bajo presión de tiempo por no requerir diseño previo (D). La A es incorrecta: cuando el software está documentado y estable, las técnicas formales estructuradas son la estrategia principal. La exploración brilla ante la incertidumbre.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de los siguientes corresponden a estilos de Testing Exploratorio:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Ad-hoc, basado en estrategias, basado en sesiones <em>(correcta)</em></li>
+          <li>Basado en estrategias, basado en casos de prueba y checklist</li>
+          <li>Mapas mentales con casos de prueba</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los 3 estilos de exploración son: Ad-hoc (libre, sin orden ni cobertura), Basado en estrategias (combina exploración con técnicas formales como particiones) y Basado en sesiones (estructurado en sesiones con misión definida). La B incluye 'casos de prueba', que son del enfoque tradicional. Los 'mapas mentales' de la C son una herramienta auxiliar, no un estilo.</p>
+      </li>
+      <li>
+        <p class="qa-question">Elegí las características que describen el estilo Ad-hoc de Testing Exploratorio:</p>
+        <ul class="qa-options">
+          <li>Es potenciado por el conocimiento de técnicas formales como las particiones de equivalencia</li>
+          <li class="qa-opt-correct">Es una exploración libre de las funcionalidades <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Los caminos no recorridos o no evidenciados se pierden <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Se utiliza sin pensar en orden ni cobertura <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El Ad-hoc es libre (B), sin orden ni cobertura planificada (D), y su principal riesgo es que los caminos no documentados se pierden (C). La A (potenciado por técnicas formales) describe el estilo Basado en Estrategias, no el Ad-hoc.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u5">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 6 -->
+  <section class="unit" id="u6">
+    <h2>6. Rendimiento, Stress y Casos Especiales</h2>
+
+    <h3>Tipos de prueba de stress/rendimiento</h3>
+    <table class="compare">
+      <tr><th>Tipo</th><th>Qué evalúa</th></tr>
+      <tr><td>Resistencia</td><td>Carga <strong>constante</strong> durante un período prolongado</td></tr>
+      <tr><td>Volumen</td><td>Aumento <strong>gradual</strong> de la cantidad de datos</td></tr>
+      <tr><td>Rendimiento del código</td><td>Identifica cuellos de botella puntuales en el código para optimizar</td></tr>
+      <tr><td>Configuración</td><td>Evalúa variaciones de servidor/red</td></tr>
+      <tr><td>Carga</td><td>Comportamiento bajo una carga determinada de usuarios/transacciones</td></tr>
+    </table>
+
+    <h3>Objetivos del Stress Testing</h3>
+    <p>Optimizar configuración (servidores, caché), evaluar capacidad de recuperación, validar confiabilidad para producción, identificar los límites del sistema.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      La corrección funcional de procesos de negocio es objetivo de las pruebas Funcionales, no del Stress Testing.
+    </div>
+
+    <h3>Testing mobile</h3>
+    <p>Requiere al menos un dispositivo físico real, y resolver el resto con emuladores enfocados en los modelos más usados por el público objetivo.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      No hace falta tener todos los dispositivos físicos del mercado, ni emular absolutamente todos los modelos existentes — hay que priorizar.
+    </div>
+
+    <h3>Testing de videojuegos (exclusivo)</h3>
+    <p>Dinámica del juego, localización/multilenguaje/adaptación cultural, sonido (música, efectos, voces), pruebas de controladores (joystick, volante, táctil).</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Las pruebas funcionales y de rendimiento son universales (aplican a cualquier software), no son exclusivas de videojuegos.
+    </div>
+
+    <h3>Accesibilidad digital</h3>
+    <table class="compare">
+      <tr><th>Buenas prácticas</th><th>Mala práctica</th></tr>
+      <tr><td>Buen contraste de colores</td><td rowspan="4">Navegar usando solo el mouse (excluye a usuarios con impedimentos motores)</td></tr>
+      <tr><td>Textos alternativos en imágenes</td></tr>
+      <tr><td>Subtítulos en videos</td></tr>
+      <tr><td>Navegación por teclado, evitar animaciones que causen convulsiones</td></tr>
+    </table>
+        <h3>Preguntas de repaso (8)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">¿A qué tipo de prueba de estrés corresponde la siguiente definición?: 'Se realizan pruebas específicas para identificar partes del código que puedan estar causando cuellos de botella o que puedan optimizarse para mejorar el rendimiento general del sistema.'</p>
+        <ul class="qa-options">
+          <li>Prueba de resistencia</li>
+          <li>Prueba de Volumen</li>
+          <li>Prueba de estabilidad</li>
+          <li class="qa-opt-correct">Prueba de rendimiento del código <em>(correcta)</em></li>
+          <li>Prueba de configuración</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La prueba de rendimiento del código identifica puntualmente qué partes del código generan cuellos de botella para optimizarlas. La resistencia aplica carga constante en el tiempo. El volumen aumenta gradualmente la cantidad de datos. La configuración evalúa variaciones de servidor/red. La estabilidad no figura como tipo nombrado en el material.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles de las siguientes son tipos específicos de pruebas de stress o rendimiento?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Prueba de Volumen <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Prueba de resistencia <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Prueba de rendimiento del código <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Pruebas de Carga <em>(correcta)</em></li>
+          <li>Pruebas funcionales de caja negra</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son tipos de pruebas de estrés/rendimiento: Volumen (A), Resistencia (B), Rendimiento del código (C) y Carga (D). Las Pruebas funcionales de caja negra (E) son Pruebas Funcionales (QUÉ hace el sistema), mientras que las de estrés son No Funcionales (CÓMO DE BIEN se comporta bajo carga).</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Qué objetivo principal tiene la prueba de resistencia?</p>
+        <ul class="qa-options">
+          <li>Evaluar la seguridad del sistema</li>
+          <li class="qa-opt-correct">Mantener una carga constante para evaluar el rendimiento a largo plazo <em>(correcta)</em></li>
+          <li>Aumentar gradualmente el volumen de datos</li>
+          <li>Probar diferentes configuraciones del sistema</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La prueba de resistencia aplica carga constante durante un período prolongado para ver si el sistema mantiene rendimiento aceptable en el tiempo. La A describe pruebas de seguridad. La C describe la prueba de Volumen. La D describe la prueba de Configuración.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles son objetivos clave de la prueba de Stress?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Optimizar el rendimiento del sistema (ej. configuración de servidores, uso de caché) <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Evaluar la capacidad de recuperación del sistema <em>(correcta)</em></li>
+          <li>Determinar si se cumple la corrección funcional de los procesos de negocio</li>
+          <li class="qa-opt-correct">Validar la confiabilidad del sistema para salir a producción <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Identificar los límites del sistema <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El Test de Stress busca: optimizar configuración (A), evaluar recuperación ante caídas (B), validar confiabilidad para producción (D) e identificar límites del sistema (E). La C (corrección funcional de negocio) es el objetivo de las Pruebas Funcionales, no del stress testing que evalúa comportamiento bajo carga extrema.</p>
+      </li>
+      <li>
+        <p class="qa-question">El testing de aplicaciones mobile:</p>
+        <ul class="qa-options">
+          <li>Requiere tener todos los dispositivos físicos del mercado para entender cómo se comporta la aplicación en cada uno de ellos y minimizar errores</li>
+          <li>Requiere tener al menos un dispositivo físico del mercado, y resolver el resto de las pruebas a través de emuladores para el resto de los dispositivos del mercado</li>
+          <li class="qa-opt-correct">Requiere tener al menos un dispositivo físico del mercado, y resolver el resto de las pruebas a través de emuladores para algunos de los dispositivos más usados por el público candidato a usar la aplicación <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La estrategia ideal combina al menos un dispositivo físico con emuladores focalizados en los modelos más usados por el público objetivo. La A (comprar todos los teléfonos) es inviable. La B propone emular todos los dispositivos del mercado, lo cual también es ineficiente; hay que priorizar los del público objetivo.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de las siguientes son pruebas exclusivas de videojuegos:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Pruebas de la dinámica del juego <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Prueba de localización, multilenguaje, adaptación cultural <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Prueba de sonido (música, efectos, voces, conversaciones, ambientes) <em>(correcta)</em></li>
+          <li>Pruebas de rendimiento</li>
+          <li>Pruebas funcionales</li>
+          <li class="qa-opt-correct">Pruebas de controladores (joystick, volante, pantalla táctil, etc.) <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son exclusivas de videojuegos: dinámica del juego (A), localización cultural (B), sonido específico (C) y controladores físicos de juego (F). Las pruebas funcionales (E) y de rendimiento (D) son estándares universales que aplican a cualquier tipo de software, no son exclusivas del gaming.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál de las siguientes NO es una buena práctica de accesibilidad digital?</p>
+        <ul class="qa-options">
+          <li>Textos alternativos en imágenes</li>
+          <li>Contraste de colores adecuado</li>
+          <li class="qa-opt-correct">Utilizar solo ratón para navegación <em>(correcta)</em></li>
+          <li>Subtítulos en vídeos</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> 'Utilizar solo ratón para navegación' es una MALA práctica porque excluye a usuarios con impedimentos motores que dependen del teclado u otros dispositivos de asistencia. Las buenas prácticas de accesibilidad incluyen textos alternativos (A), buen contraste (B) y subtítulos (D).</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles son consideradas buenas prácticas de Accesibilidad Digital?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Utilizar combinaciones de colores que tengan un buen contraste <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Utilizar el teclado como alternativa al ratón <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Proporcionar textos alternativos en las imágenes <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Evitar contenido que pueda causar convulsiones (ej. animaciones intermitentes) <em>(correcta)</em></li>
+          <li>Limitar el número de resultados devueltos por las consultas de base de datos</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las buenas prácticas de accesibilidad son: buen contraste de colores (A), navegación por teclado (B), textos alternativos para lectores de pantalla (C) y evitar animaciones que causen convulsiones en epilépticos fotosensibles (D). La E (limitar resultados de base de datos) es una optimización de rendimiento tras un Test de Estrés, no una práctica de accesibilidad.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u6">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 7 -->
+  <section class="unit" id="u7">
+    <h2>7. Arquitectura y APIs</h2>
+
+    <h3>Componentes clave de la arquitectura</h3>
+    <p>Componentes, Conectores, Modelo de datos, Patrones de diseño.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Frameworks de desarrollo" no es un componente arquitectónico, es una herramienta de implementación.
+    </div>
+
+    <h3>Arquitectura 1990 vs. actual</h3>
+    <p><strong>1990</strong>: cliente-servidor, monolíticos, 3 capas.<br><strong>Actual</strong>: microservicios, contenedores, computación en la nube, APIs/microservicios REST.</p>
+
+    <h3>¿Qué es una API?</h3>
+    <div class="def-box">Conjunto de reglas y protocolos que permiten que diferentes aplicaciones se comuniquen entre sí, facilitando la integración de sistemas.</div>
+
+    <h3>Modelo de Madurez de Richardson</h3>
+    <table class="compare">
+      <tr><th>Nivel</th><th>Característica</th></tr>
+      <tr><td>0 — The Swamp of POX</td><td>HTTP usado solo como transporte/túnel, sin aprovechar sus ventajas</td></tr>
+      <tr><td>1 — Recursos</td><td>URIs individuales por recurso (ej. /usuarios/1)</td></tr>
+      <tr><td>2 — Verbos HTTP</td><td>GET/POST/DELETE estándar — la mayoría de las APIs se quedan aquí</td></tr>
+      <tr><td>3 — Hipermedia</td><td>La API devuelve el recurso junto con enlaces para interactuar con él — RESTful "de verdad"</td></tr>
+    </table>
+
+    <h3>Métodos REST y CRUD</h3>
+    <table class="compare">
+      <tr><th>Método HTTP</th><th>CRUD</th><th>Uso</th></tr>
+      <tr><td>POST</td><td>Create</td><td>Crear un recurso</td></tr>
+      <tr><td>GET</td><td>Read</td><td>Leer un recurso</td></tr>
+      <tr><td>PUT</td><td>Update</td><td>Actualizar/reemplazar el recurso <strong>completo</strong></td></tr>
+      <tr><td>PATCH</td><td>Update</td><td>Actualizar el recurso <strong>parcialmente</strong></td></tr>
+      <tr><td>DELETE</td><td>Delete</td><td>Eliminar un recurso</td></tr>
+    </table>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      PUT vs PATCH se confunden constantemente: PUT = todo el recurso, PATCH = solo una parte. CONNECT NO es un método estándar de una API REST (es de bajo nivel, para túneles de red). Una API REST SÍ puede interactuar con bases de datos vía CRUD.
+    </div>
+
+    <h3>REST vs SOAP</h3>
+    <p>REST usa JSON (liviano, preferido) o XML. SOAP usa exclusivamente XML.</p>
+
+    <h3>Seguridad: Token de Acceso y HTTPS</h3>
+    <p><strong>Token de acceso</strong>: da permisos temporales para acceder a recursos sin reenviar usuario y contraseña en cada solicitud (ej. JWT, OAuth 2.0).</p>
+    <p><strong>HTTPS</strong> aporta: cifrado de datos, autenticación mediante certificados digitales, e integridad de los datos en tránsito.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Rate Limiting es un control de arquitectura de servidor, no algo que HTTPS provea. La tokenización de datos sensibles es una práctica de capa de aplicación, independiente del protocolo HTTPS.
+    </div>
+        <h3>Preguntas de repaso (15)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">¿Cuál de las siguientes opciones NO es un componente clave de la arquitectura de software?</p>
+        <ul class="qa-options">
+          <li>Componentes</li>
+          <li>Conectores</li>
+          <li>Patrones de diseño</li>
+          <li class="qa-opt-correct">Frameworks de desarrollo <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los componentes clave de la arquitectura de software son: Componentes, Conectores y Patrones de diseño. Los Frameworks de desarrollo son herramientas tecnológicas de implementación que un equipo elige para construir la solución, pero no conforman el modelo arquitectónico en sí mismo.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Qué conceptos de arquitectura son característicos de la época actual, en contraste con las arquitecturas de 1990?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Microservicios <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Contenedores <em>(correcta)</em></li>
+          <li>3 Capas</li>
+          <li class="qa-opt-correct">Computación en la nube <em>(correcta)</em></li>
+          <li>Monolíticos</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los conceptos modernos que contrastan con las arquitecturas de los 90 son: Microservicios (A), Contenedores (B) y Computación en la nube (D). La arquitectura de 3 Capas (C) y los sistemas Monolíticos (E) son paradigmas tradicionales de los años 90 que se mantienen pero no representan la modernidad arquitectónica actual.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál es la mejor definición de los Servicios de API?</p>
+        <ul class="qa-options">
+          <li>Una base de datos especializada que solo puede ser consultada por medio de comandos SQL estandarizados</li>
+          <li>Un lenguaje de programación utilizado específicamente para desarrollar aplicaciones web y móviles</li>
+          <li>Es un protocolo de comunicación basado exclusivamente en mensajes XML para el intercambio de datos entre servidores</li>
+          <li class="qa-opt-correct">Son conjuntos de reglas y protocolos que permiten que diferentes aplicaciones se comuniquen entre sí, facilitando la integración de sistemas <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las APIs son contratos de comunicación entre aplicaciones. La A describe una base de datos con interfaz SQL. La B confunde API con lenguaje de programación. La C describe parcialmente SOAP (protocolo XML), pero esa definición no aplica a REST ni a las APIs en general.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál es una característica principal de las API REST?</p>
+        <ul class="qa-options">
+          <li>Utilizan mensajes XML estructurados para la comunicación</li>
+          <li class="qa-opt-correct">Se basan en los principios de REST y utilizan operaciones estándar como GET, POST, PUT y DELETE <em>(correcta)</em></li>
+          <li>Requieren configuraciones específicas para funcionar en entornos web</li>
+          <li>No se utilizan comúnmente en aplicaciones móviles</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> REST utiliza los verbos HTTP estándar (GET, POST, PUT, DELETE) sobre recursos identificados por URLs. La A describe SOAP (que usa XML). La C y D son falsas: REST no requiere configuraciones especiales y es ampliamente usado en apps móviles.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál de las siguientes afirmaciones sobre las API es INCORRECTA?</p>
+        <ul class="qa-options">
+          <li>Las API REST suelen utilizar formatos de datos ligeros y fáciles de leer como JSON o XML</li>
+          <li>Las API SOAP utilizan exclusivamente XML para estructurar los mensajes</li>
+          <li class="qa-opt-correct">Las API REST no se pueden usar para interactuar con bases de datos <em>(correcta)</em></li>
+          <li>Las API pueden ser públicas o privadas, dependiendo de quién tenga acceso a ellas</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> La afirmación incorrecta es la C: las API REST sí permiten interactuar con bases de datos mediante operaciones CRUD (GET=leer, POST=crear, PUT=actualizar, DELETE=borrar). Las demás son correctas: REST usa JSON/XML (A), SOAP usa XML exclusivamente (B) y las APIs pueden ser públicas o privadas (D).</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Qué formato de datos suelen utilizar las API REST por ser ligero y fácil de leer?</p>
+        <ul class="qa-options">
+          <li>XML (Extensible Markup Language)</li>
+          <li>YAML (YAML Ain't Markup Language)</li>
+          <li class="qa-opt-correct">JSON (JavaScript Object Notation) <em>(correcta)</em></li>
+          <li>HTML (HyperText Markup Language)</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> JSON es el formato preferido por las API REST por su sintaxis simple, legibilidad humana y bajo peso. Si bien REST también puede usar XML, JSON es el estándar de facto moderno. YAML se usa para configuración. HTML es el lenguaje de marcado de páginas web, no de intercambio de datos entre APIs.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál de los siguientes NO es un método estándar de una API REST?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">CONNECT <em>(correcta)</em></li>
+          <li>PUT</li>
+          <li>DELETE</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> CONNECT no es un método estándar de una API REST para operar sobre recursos. Los métodos estándar REST son GET, POST, PUT, PATCH y DELETE. CONNECT es un método HTTP de nivel bajo para establecer túneles de red, no para manipular recursos de una API.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná los métodos estándar utilizados en las API REST para realizar operaciones sobre recursos:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">DELETE <em>(correcta)</em></li>
+          <li class="qa-opt-correct">POST <em>(correcta)</em></li>
+          <li>CONNECT</li>
+          <li>SOAP</li>
+          <li class="qa-opt-correct">GET <em>(correcta)</em></li>
+          <li class="qa-opt-correct">PUT <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los métodos REST estándar son: DELETE (eliminar), POST (crear), GET (leer) y PUT (actualizar/sobreescribir). CONNECT (C) no opera sobre recursos de una API REST. SOAP (D) no es un método HTTP sino un protocolo de comunicación alternativo a REST que usa XML.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál es el principal enfoque de un Token de Acceso en APIs?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Dar permisos temporales para acceder a recursos sin enviar usuario y contraseña en cada solicitud <em>(correcta)</em></li>
+          <li>Reemplazar datos de tarjetas de crédito</li>
+          <li>Ser la unidad más pequeña del lenguaje en análisis léxico</li>
+          <li>Conectarse con sistemas externos sin autenticación previa</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El Token de Acceso (ej. JWT, OAuth 2.0) otorga permisos temporales tras autenticarse, evitando enviar credenciales en cada petición. La B describe un Token de Pago (para datos de tarjetas). La C describe el concepto de 'token' en compiladores. La D es falsa: el token se obtiene DESPUÉS de autenticarse, no sin autenticación.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de las siguientes son ventajas de probar APIs antes de integrarse a la aplicación cliente:</p>
+        <ul class="qa-options">
+          <li>Las pruebas de APIs son siempre sencillas y fáciles de ejecutar</li>
+          <li class="qa-opt-correct">Las pruebas tempranas de APIs detectan errores de manera temprana, y es menos costoso corregirlos <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Las pruebas de APIs permiten llegar a las etapas de integración con las mismas depuradas <em>(correcta)</em></li>
+          <li>Se puede ver el comportamiento final</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las ventajas de probar APIs antes de integrar son: detección temprana y menor costo de corrección (B) y llegar a la integración con los servicios ya depurados (C). La A es incorrecta: probar APIs de forma aislada 'no siempre es trivial'. La D es la ventaja de probar APIs ya integradas al cliente, no antes.</p>
+      </li>
+      <li>
+        <p class="qa-question">Para garantizar el cifrado de datos y proteger las comunicaciones entre el cliente y el servidor en una API REST, ¿qué protocolo de comunicación debe utilizarse?</p>
+        <ul class="qa-options">
+          <li>FTP</li>
+          <li>HTTP</li>
+          <li class="qa-opt-correct">HTTPS <em>(correcta)</em></li>
+          <li>TLS</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> HTTPS (HTTP Secure) es el protocolo de comunicación que usa SSL/TLS para cifrar los datos en tránsito entre cliente y servidor, protegiéndolos de interceptaciones. HTTP (B) no cifra. TLS (D) es el protocolo de encriptación subyacente, pero el protocolo de comunicación completo en la API es HTTPS. FTP (A) es para transferencia de archivos.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná los aspectos de seguridad que proporciona el uso de HTTPS:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Cifrado de datos para impedir que terceros puedan leer la información intercambiada <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Autenticación mediante certificados digitales <em>(correcta)</em></li>
+          <li>Rate Limiting para prevenir ataques DDoS</li>
+          <li class="qa-opt-correct">Integridad, asegurando que los datos no se alteraron durante la transmisión <em>(correcta)</em></li>
+          <li>Tokenización de información sensible</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> HTTPS provee: cifrado (A), autenticación con certificados digitales de una CA (B) e integridad matemática de los datos en tránsito (D). El Rate Limiting (C) es un control a nivel de arquitectura de servidor, no de HTTPS. La Tokenización (E) es una práctica de capa de aplicación independiente del protocolo de transporte.</p>
+      </li>
+      <li>
+        <p class="qa-question">Según el Modelo de Madurez de Richardson para APIs RESTful, ¿qué caracteriza al Nivel 2?</p>
+        <ul class="qa-options">
+          <li>Se usa HTTP solo como transporte, sin aprovechar sus ventajas (The Swamp of POX)</li>
+          <li>Se usan URIs individuales para cada recurso, pero sin aprovechar los verbos HTTP</li>
+          <li class="qa-opt-correct">Se usan los verbos HTTP estándar (GET para leer, POST para crear, DELETE para borrar, etc.) <em>(correcta)</em></li>
+          <li>La API devuelve el recurso junto con enlaces de hipermedia para interactuar con él</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El Nivel 2 del modelo de Richardson usa los verbos HTTP estándar sobre los recursos, y el material aclara que la mayoría de las APIs se quedan en este nivel. El Nivel 0 (Swamp of POX) usa HTTP solo como túnel de transporte. El Nivel 1 introduce URIs por recurso pero todavía sin verbos HTTP diferenciados. El Nivel 3 (Controles Hipermedia) agrega enlaces de navegación junto al recurso, siendo el nivel más maduro (RESTful 'de verdad').</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál es la función del método PATCH en una API REST, y en qué se diferencia de PUT?</p>
+        <ul class="qa-options">
+          <li>PATCH elimina un recurso existente, mientras que PUT lo crea</li>
+          <li class="qa-opt-correct">PATCH actualiza parcialmente un recurso, mientras que PUT actualiza el recurso completo <em>(correcta)</em></li>
+          <li>PATCH y PUT son sinónimos exactos, ambos reemplazan el recurso completo</li>
+          <li>PATCH se usa solo para leer datos sin modificar el estado del servidor</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> PATCH se usa para actualizaciones parciales de un recurso (por ejemplo, modificar registros en situaciones complejas o formularios de varias pantallas), mientras que PUT se utiliza para actualizar un recurso existente con datos nuevos o modificados en su totalidad. La opción A confunde las operaciones con DELETE y POST. La C es falsa: si fueran sinónimos no existiría la distinción de uso documentada en el material. La D describe a GET, no a PATCH.</p>
+      </li>
+      <li>
+        <p class="qa-question">Las operaciones CRUD permiten la interacción básica con la información en cualquier aplicación. ¿Qué representa cada letra de CRUD?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Create, Read, Update, Delete <em>(correcta)</em></li>
+          <li>Connect, Read, Upload, Download</li>
+          <li>Create, Request, Update, Disconnect</li>
+          <li>Configure, Read, Update, Deploy</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> CRUD son las cuatro funciones fundamentales de la gestión de datos y bases de datos: Crear, Read (Leer), Update (Actualizar) y Delete (Borrar), que permiten la interacción básica con la información en cualquier aplicación. Las demás opciones inventan combinaciones de palabras que no corresponden al acrónimo estándar utilizado en bases de datos y APIs.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u7">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 8 -->
+  <section class="unit" id="u8">
+    <h2>8. Metodologías y Ciclo de Vida</h2>
+
+    <h3>Modelos de desarrollo</h3>
+    <table class="compare">
+      <tr><th>Modelo</th><th>Ventaja clave</th><th>Desventaja clave</th></tr>
+      <tr><td>Cascada (Waterfall)</td><td>Fácil comprensión/planificación; permite trabajar con personal poco calificado</td><td>Todo definido desde el inicio; muy difícil volver atrás</td></tr>
+      <tr><td>Espiral</td><td>Fuerte gestión de riesgos, flexibilidad</td><td>Más costoso por las iteraciones; no apto para proyectos chicos</td></tr>
+      <tr><td>Prototipo</td><td>Retroalimentación y clarificación de requisitos tempranas</td><td>Posible falta de rigor; complejidad de mantenimiento</td></tr>
+      <tr><td>Ágil</td><td>Mayor satisfacción del cliente y flexibilidad</td><td>Complejidad de gestión; posible falta de documentación</td></tr>
+    </table>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Cascada SÍ permite trabajar con personal poco calificado (es ventaja, no desventaja — un distractor común invierte este signo).
+    </div>
+
+    <h3>Scrum: artefactos vs eventos</h3>
+    <table class="compare">
+      <tr><th>Artefactos</th><th>Eventos</th></tr>
+      <tr><td>Product Backlog</td><td>Planificación (Sprint Planning)</td></tr>
+      <tr><td>Sprint Backlog</td><td>Revisión (Sprint Review)</td></tr>
+      <tr><td>Incremento</td><td>Retrospectiva</td></tr>
+    </table>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      El Tablero Kanban no es de Scrum, es del método Kanban. La Retrospectiva es un evento, no un artefacto.
+    </div>
+
+    <h3>Kanban</h3>
+    <p>Origen japonés, ligado al concepto "justo a tiempo". Se organiza en un tablero dividido en columnas; cada tarea nueva genera una tarjeta.</p>
+
+    <h3>Prácticas de testing ágil</h3>
+    <p>BDD, ATDD, TDD, testing exploratorio, automatización de regresión y de pruebas unitarias.</p>
+    <p><strong>Cuadrantes de Marik</strong> — qué conviene automatizar: pruebas unitarias/de componentes, y pruebas de carga/rendimiento/seguridad.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Las pruebas exploratorias y de usabilidad NO se automatizan al 100% — dependen de la capacidad humana.
+    </div>
+
+    <h3>Herramientas de testing</h3>
+    <p>Se clasifican por cuatro criterios: <strong>Objetivo</strong>, <strong>Tecnología</strong>, <strong>Modelo de concesión de licencias</strong> y <strong>Precio</strong>. Una herramienta "intrusiva" es la que afecta el resultado de las pruebas por su forma de operar.</p>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      "Por la complejidad del lenguaje de programación utilizado" NO es un criterio de clasificación — es el único distractor real en esta pregunta.
+    </div>
+    <p><strong>POC (prueba de concepto)</strong>: permite conocer una herramienta en contexto real, identificar fortalezas/debilidades, evaluar costo-beneficio y definir el proceso de uso — no sirve para capacitar gente ni para promover la adopción (eso viene después).</p>
+        <h3>Preguntas de repaso (11)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">Los beneficios en la automatización de pruebas son:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Reducción del trabajo manual <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Evaluación objetiva <em>(correcta)</em></li>
+          <li>Esfuerzo para mantener activos de prueba subestimado</li>
+          <li class="qa-opt-correct">Acceso rápido a reportes de prueba <em>(correcta)</em></li>
+          <li>Demasiada confianza en las herramientas</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los beneficios de la automatización son: liberar al tester de tareas repetitivas (A), ejecución exacta sin sesgo humano (B) y reportes automáticos en tiempo real (D). El 'esfuerzo de mantenimiento subestimado' (C) y la 'demasiada confianza en herramientas' (E) son RIESGOS de la automatización, no beneficios.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de los siguientes son prácticas de testing Ágil:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">BDD, ATTD, Testing exploratorio <em>(correcta)</em></li>
+          <li>BDD, TDD, Pruebas de caja negra</li>
+          <li>Pruebas de componentes, pruebas de aceptación del usuario</li>
+          <li class="qa-opt-correct">TDD, Automatización de pruebas de regresión, Automatización de pruebas unitarias <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son prácticas ágiles: BDD, ATDD, testing exploratorio (A) y TDD, automatización de regresión y unitarias (D). La B incluye 'pruebas de caja negra', que es un Tipo de Prueba/técnica, no una práctica ágil. La C nombra 'pruebas de componentes' y 'UAT', que son Niveles de Prueba, no metodologías ágiles.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de los siguientes son prácticas de testing Ágil (clasificación alternativa):</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">BDD, Automatización de pruebas unitarias <em>(correcta)</em></li>
+          <li class="qa-opt-correct">TDD, ATTD, Testing exploratorio, Automatización de pruebas de regresión <em>(correcta)</em></li>
+          <li>BDD, TDD, Pruebas de caja negra</li>
+          <li>Pruebas de componentes, pruebas de aceptación del usuario</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son prácticas ágiles: BDD y automatización unitaria (A) y TDD, ATDD, exploración y automatización de regresión (B). La C incluye 'pruebas de caja negra' (técnica, no práctica ágil). La D nombra niveles de prueba (componente y UAT), no metodologías ágiles.</p>
+      </li>
+      <li>
+        <p class="qa-question">Los cuadrantes de testing Ágil de Brian Marik sugieren automatización de pruebas en los siguientes casos:</p>
+        <ul class="qa-options">
+          <li>Pruebas Funcionales, prototipos y simulaciones</li>
+          <li>Pruebas exploratorias, de usabilidad y de aceptación</li>
+          <li class="qa-opt-correct">Pruebas unitarias y de componentes <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Pruebas de carga, rendimiento y seguridad <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los cuadrantes de Marik sugieren automatizar: pruebas unitarias y de componentes (C) y pruebas de rendimiento/carga/seguridad (D). Las pruebas exploratorias y de usabilidad (B) dependen fundamentalmente de la capacidad humana y no se pueden automatizar al 100%. Las prototipos y simulaciones (A) son herramientas de feedback, no de automatización de testing.</p>
+      </li>
+      <li>
+        <p class="qa-question">Las herramientas de prueba intrusivas son aquellas que:</p>
+        <ul class="qa-options">
+          <li>Facilitan la escritura de casos de prueba a través de templates específicos</li>
+          <li>Permiten la escritura de casos de prueba en el código automatizado</li>
+          <li class="qa-opt-correct">Afectan el resultado de las pruebas <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Una herramienta intrusiva es aquella que, por su forma de operar, modifica o influye en el resultado de las pruebas (por ejemplo, instrumentando el código cambia su comportamiento en ejecución). La A y B describen funciones de herramientas de Test Management y BDD/automatización respectivamente, que no definen la intrusividad.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná los criterios utilizados para la clasificación de las herramientas de prueba:</p>
+        <ul class="qa-options">
+          <li>Por la complejidad del lenguaje de programación utilizado</li>
+          <li class="qa-opt-correct">Modelo de concesión de licencias <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Por Objetivo <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Tecnología <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Por Precio <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Según el examen oficial del curso, las herramientas de prueba se clasifican por Objetivo, por Tecnología, por Modelo de concesión de licencias y por Precio. La 'complejidad del lenguaje de programación utilizado' no figura como criterio de clasificación en el material.</p>
+      </li>
+      <li>
+        <p class="qa-question">Seleccioná los objetivos principales de las herramientas de prueba:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Ofrecer alternativas a pruebas manuales que solo son viables mediante la automatización <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Mejorar la eficiencia de actividades de prueba manuales en el proceso <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Mejorar la calidad en general en actividades de prueba: consistencia de información y reproducibilidad de defectos <em>(correcta)</em></li>
+          <li>Garantizar que todo el código del software no contenga defectos</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los objetivos de las herramientas son: habilitar pruebas imposibles manualmente (A), hacer más eficiente el trabajo manual (B) y garantizar consistencia y reproducibilidad (C). La D es falsa e imposible: ninguna herramienta garantiza la ausencia total de defectos en el código, lo cual contradice el principio de que 'la prueba muestra presencia, no ausencia'.</p>
+      </li>
+      <li>
+        <p class="qa-question">Las pruebas de concepto (POC):</p>
+        <ul class="qa-options">
+          <li>Permiten capacitar a los automatizadores en el uso de las herramientas</li>
+          <li class="qa-opt-correct">Permiten obtener conocimiento de las herramientas, identificar fortalezas y debilidades, evaluar costo-beneficio, y definir proceso de uso de la misma <em>(correcta)</em></li>
+          <li>Permiten promover en la organización la adopción de las herramientas utilizadas en la misma</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Una POC es una evaluación previa a la adopción de una herramienta: permite conocerla en el contexto real del proyecto, identificar fortalezas/debilidades, evaluar el ROI y definir el proceso de uso. Capacitar (A) es una actividad posterior a decidir adoptarla. Promover la adopción (C) es consecuencia de una POC exitosa, no su objetivo.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál es la principal desventaja del Modelo Cascada (Waterfall) frente a metodologías más iterativas?</p>
+        <ul class="qa-options">
+          <li>No permite trabajar con personal poco calificado</li>
+          <li class="qa-opt-correct">Todos los requisitos deben estar definidos desde el principio, y es difícil volver atrás si hay errores en etapas ya completadas <em>(correcta)</em></li>
+          <li>Requiere mayor participación de los involucrados en cada iteración</li>
+          <li>Es más costoso que el modelo en espiral debido a sus iteraciones</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Cascada exige requisitos completos desde el inicio y, al ser secuencial, corregir errores de etapas previas resulta muy difícil. La opción A es errónea: Cascada SÍ permite trabajar con personal poco calificado (es una ventaja del modelo, no una desventaja). La C describe una característica del modelo en espiral (mayor participación de involucrados en iteraciones), no de Cascada. La D es falsa: Cascada no tiene iteraciones, es el modelo en espiral el que es más costoso por iterar.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Qué modelo de desarrollo se basa en la hipótesis de que el desarrollo de software es un ciclo iterativo, tiene fuerte foco en la gestión de riesgos, pero no es adecuado para proyectos de poca envergadura?</p>
+        <ul class="qa-options">
+          <li>Modelo Cascada</li>
+          <li class="qa-opt-correct">Modelo en Espiral <em>(correcta)</em></li>
+          <li>Modelo Prototipo</li>
+          <li>Desarrollo Ágil</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El Modelo en Espiral se basa en ciclos iterativos centrados en gestión de riesgos, y el material indica explícitamente que no es adecuado para proyectos de poca envergadura por su complejidad y costo. Cascada es lineal y secuencial, no iterativo. El Modelo Prototipo se usa para reunir requisitos de forma rápida y temprana mediante versiones preliminares, no tiene como eje la gestión de riesgos. El Desarrollo Ágil fomenta entrega continua y colaboración; el material no lo describe como inadecuado para proyectos pequeños.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de los siguientes son artefactos de Scrum según el material:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Product Backlog <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Sprint Backlog <em>(correcta)</em></li>
+          <li>Tablero Kanban</li>
+          <li class="qa-opt-correct">Incremento <em>(correcta)</em></li>
+          <li>Retrospectiva</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Los artefactos de Scrum son: Product Backlog, Sprint Backlog e Incremento. El Tablero Kanban es propio del método Kanban (un tablero dividido en columnas con tarjetas), no un artefacto formal de Scrum. La Retrospectiva es un EVENTO de Scrum (junto con Planificación y Revisión), no un artefacto.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u8">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <!-- UNIDAD 9 -->
+  <section class="unit" id="u9">
+    <h2>9. Gestión de Defectos</h2>
+
+    <h3>¿Qué es un defecto?</h3>
+    <p>Un desvío entre el comportamiento actual del programa y el comportamiento esperado.</p>
+
+    <h3>Causas de errores</h3>
+    <p>Presión de tiempo, falla humana, poca experiencia, bajo nivel de comunicación, especificaciones complejas/poco claras, tecnologías nuevas o desconocidas.</p>
+
+    <h3>Reportar un defecto: campos obligatorios</h3>
+    <ul>
+      <li><strong>Título</strong>: sección donde ocurre + resumen claro</li>
+      <li><strong>Descripción</strong>: paso a paso, resultado obtenido y esperado</li>
+      <li><strong>Precondiciones</strong></li>
+      <li><strong>Entorno/ambiente</strong>: develop/stage/producción/otro</li>
+      <li><strong>Browser/navegador</strong></li>
+      <li><strong>Adjuntos o evidencias</strong>: capturas o videos</li>
+      <li><strong>Prioridad</strong>: ¿qué tan rápido debe atenderse?</li>
+      <li><strong>Criticidad</strong>: ¿qué tan grave es para el sistema?</li>
+    </ul>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Prioridad (urgencia) y Criticidad (gravedad) son ejes <strong>independientes</strong>: un defecto puede ser muy crítico pero de baja prioridad, o viceversa. No son sinónimos y nadie los asigna "por rol".
+    </div>
+
+    <h3>Herramientas de gestión de defectos</h3>
+    <table class="compare">
+      <tr><th>Herramienta</th><th>Perfil</th></tr>
+      <tr><td>Jira</td><td>La más extendida para seguimiento de incidentes y gestión ágil de proyectos</td></tr>
+      <tr><td>Mantis</td><td>Código abierto, simple, ideal para equipos pequeños/medianos</td></tr>
+      <tr><td>Trello</td><td>Tablero Kanban: una tarjeta por bug (título, prioridad, evidencias)</td></tr>
+      <tr><td>Azure DevOps</td><td>Vincula defectos con User Stories y código fuente; colaboración testers-devs</td></tr>
+      <tr><td>HP ALM</td><td>Solución corporativa robusta para gestión completa del ciclo de vida a gran escala</td></tr>
+      <tr><td>ClickUp</td><td>Plataforma de productividad "todo en uno"; tareas por bug, estados personalizados</td></tr>
+    </table>
+
+    <h3>Herramientas accesorias de captura de evidencia</h3>
+    <table class="compare">
+      <tr><th>Herramienta</th><th>Enfoque</th></tr>
+      <tr><td>JAM</td><td>Captura/video/replay instantáneo, velocidad para equipos de producto</td></tr>
+      <tr><td>Marker.io</td><td>Captura y video, feedback de clientes/usuarios externos</td></tr>
+      <tr><td>Bird Eats Bug</td><td>Captura avanzada de logs/red, diagnóstico técnico profundo para devs</td></tr>
+      <tr><td>Loom</td><td>Video y audio, comunicación asíncrona (sin captura de logs/red)</td></tr>
+      <tr><td>BugHerd</td><td>Captura visual básica, feedback de diseño y QA web</td></tr>
+    </table>
+    <div class="trap-box">
+      <span class="trap-label">Trampa de examen</span>
+      Las herramientas accesorias (JAM, Marker.io, Bird Eats Bug, Loom, BugHerd) NO son sistemas de gestión de defectos en sí — son complementos de captura. Mantis sí es un bug tracker completo, no una accesoria.
+    </div>
+        <h3>Preguntas de repaso (8)</h3>
+    <ol class="qa-list">
+      <li>
+        <p class="qa-question">¿Cuál es la definición más precisa de un defecto de software?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Un desvío entre el comportamiento actual del programa y el comportamiento esperado <em>(correcta)</em></li>
+          <li>Una equivocación humana cometida durante el análisis o el diseño</li>
+          <li>La manifestación visible de un problema durante la ejecución del software</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El material define al defecto como un desvío entre el comportamiento actual y el esperado (un problema en el código). La opción B describe al ERROR (la equivocación humana que originó el defecto), no al defecto en sí. La opción C describe la FALLA, que es la manifestación visible cuando el sistema ejecuta el código defectuoso.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de las siguientes son causas habituales de errores que terminan introduciendo defectos en el software:</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Presión de tiempo <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Especificaciones complejas, poco claras o poco detalladas <em>(correcta)</em></li>
+          <li>Exceso de pruebas de regresión automatizadas</li>
+          <li class="qa-opt-correct">Tecnologías nuevas o desconocidas para el equipo <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Bajo nivel de comunicación entre el equipo <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Las causas de errores humanos incluyen: presión de tiempo, especificaciones complejas o poco claras, tecnologías nuevas/desconocidas, poca experiencia y bajo nivel de comunicación. El 'exceso de pruebas de regresión automatizadas' no figura como causa de error en el material; de hecho, la automatización de regresión es una práctica que ayuda a prevenir defectos, no a introducirlos.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuáles de los siguientes campos deben incluirse al reportar un defecto, según el material del curso?</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">Entorno/ambiente (develop, stage, producción u otro) <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Prioridad y criticidad <em>(correcta)</em></li>
+          <li>Presupuesto estimado para la corrección</li>
+          <li class="qa-opt-correct">Adjuntos o evidencias (capturas o videos con el paso a paso) <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Browser/navegador utilizado <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Un reporte de defecto incluye título, descripción, precondiciones, entorno/ambiente, browser, adjuntos/evidencias, prioridad y criticidad. El 'presupuesto estimado para la corrección' no es un campo del reporte de defecto; el presupuesto es una consideración del Plan de Pruebas a nivel de proyecto, no de cada bug individual.</p>
+      </li>
+      <li>
+        <p class="qa-question">Dentro de un reporte de defecto, ¿qué diferencia existe entre Prioridad y Criticidad?</p>
+        <ul class="qa-options">
+          <li>Son sinónimos, ambos miden qué tan grave es el defecto para el sistema</li>
+          <li class="qa-opt-correct">La prioridad indica qué tan rápido debe atenderse el defecto, mientras que la criticidad indica qué tan grave es para el sistema <em>(correcta)</em></li>
+          <li>La criticidad indica qué tan rápido debe atenderse el defecto, mientras que la prioridad indica qué tan grave es para el sistema</li>
+          <li>La prioridad la define el desarrollador y la criticidad la define el tester</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Son conceptos distintos y complementarios: la Prioridad responde '¿qué tan rápido debe atenderse?' (urgencia) y la Criticidad responde '¿qué tan grave es para el sistema?' (severidad técnica). La opción C invierte ambas definiciones. La A las trata como sinónimos, lo cual es incorrecto porque un defecto puede ser muy crítico pero de baja prioridad (o viceversa). La D inventa una regla de asignación de roles que no figura en el material.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Cuál de las siguientes herramientas de gestión de defectos se describe en el material como una herramienta de código abierto, basada en entorno web, valorada por su simplicidad y facilidad de configuración para equipos pequeños y medianos?</p>
+        <ul class="qa-options">
+          <li>Jira</li>
+          <li class="qa-opt-correct">Mantis <em>(correcta)</em></li>
+          <li>Trello</li>
+          <li>Azure DevOps</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Mantis es la herramienta open source descrita como simple y fácil de configurar para equipos pequeños/medianos. Jira es la herramienta más extendida para seguimiento de incidentes y gestión de proyectos ágiles, pero no es la 'open source simple' del material. Trello es una herramienta de gestión basada en tableros Kanban (tarjetas), no un bug tracker open source. Azure DevOps es la plataforma integral que vincula defectos con requerimientos (User Stories) y código fuente, tampoco la opción liviana de código abierto.</p>
+      </li>
+      <li>
+        <p class="qa-question">Según el material, ¿qué caracteriza a la gestión de defectos mediante un tablero Kanban (como Trello)?</p>
+        <ul class="qa-options">
+          <li>Permite vincular defectos directamente con el código fuente para control de calidad a gran escala</li>
+          <li>Es la plataforma corporativa robusta diseñada para la gestión completa del ciclo de vida de las aplicaciones</li>
+          <li class="qa-opt-correct">Permite crear una tarjeta por cada reporte de bug, incluyendo título, prioridad y evidencias <em>(correcta)</em></li>
+          <li>Es la herramienta más extendida para seguimiento de incidentes en proyectos ágiles a gran escala</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> El material describe que en herramientas de tableros estilo Kanban (Trello), cada bug se gestiona como una tarjeta con título, prioridad y evidencias. La opción A combina rasgos de otra plataforma (vincular con código fuente, propio de Azure DevOps) que no corresponden a un tablero Kanban. La B describe a la plataforma corporativa robusta de ciclo de vida completo (tipo HP ALM), no a Trello. La D describe a Jira, no a una herramienta tipo Kanban.</p>
+      </li>
+      <li>
+        <p class="qa-question">Indicá cuáles de las siguientes son herramientas accesorias de captura mencionadas en el material para documentar y reportar defectos (no son sistemas de gestión de defectos en sí, sino herramientas de evidencia):</p>
+        <ul class="qa-options">
+          <li class="qa-opt-correct">JAM <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Marker.io <em>(correcta)</em></li>
+          <li class="qa-opt-correct">Bird Eats Bug <em>(correcta)</em></li>
+          <li>Mantis</li>
+          <li class="qa-opt-correct">Loom <em>(correcta)</em></li>
+          <li class="qa-opt-correct">BugHerd <em>(correcta)</em></li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> JAM, Marker.io, Bird Eats Bug, Loom y BugHerd son herramientas accesorias de captura de evidencias (video, logs, capturas) que se integran con sistemas de gestión de defectos. Mantis no es una herramienta accesoria de captura, sino un sistema de gestión de defectos (bug tracker) en sí mismo, al igual que Jira, Trello o Azure DevOps.</p>
+      </li>
+      <li>
+        <p class="qa-question">¿Qué herramienta accesoria de captura se orienta específicamente a comunicación asíncrona y explicación visual mediante video y audio, sin capacidad de captura de logs o de red?</p>
+        <ul class="qa-options">
+          <li>Bird Eats Bug</li>
+          <li class="qa-opt-correct">Loom <em>(correcta)</em></li>
+          <li>BugHerd</li>
+          <li>JAM</li>
+        </ul>
+        <p class="qa-exp"><strong>Por qué:</strong> Loom se enfoca en video y audio para comunicación asíncrona y explicación visual, y el material indica explícitamente que NO tiene captura de logs/red. Bird Eats Bug sí ofrece captura avanzada de logs/red orientada a diagnóstico técnico para desarrolladores. BugHerd ofrece captura visual básica enfocada en feedback de diseño y QA web. JAM ofrece captura completa de video y replay instantáneo orientado a velocidad para equipos de producto.</p>
+      </li>
+    </ol>
+    <a class="back-top" href="#u9">▲ volver al inicio de la unidad</a>
+  </section>
+
+  <section class="unit" id="examen-real">
+    <h2>Examen Real — Parcial 20/11/2025 (Primera Fecha)</h2>
+    <p>Estas son las 30 preguntas tal como figuran en la revisión del intento del Campus Virtual (calificación obtenida en ese intento: 27,87/30,00 — 92,89%). Podés responderlas para practicar: al elegir una opción (o confirmar tu selección en las de selección múltiple) se revela si era correcta.</p>
+    <ol class="qa-list" id="examen-real-list"></ol>
+    <a class="back-top" href="#examen-real">▲ volver al inicio de la sección</a>
+  </section>
+
+  <!-- GLOSARIO -->
+  <section class="unit" id="glosario">
+    <h2>Glosario rápido</h2>
+    <dl class="glossary">
+      <dt>SDLC</dt><dd>Software Development Life Cycle — ciclo de vida de desarrollo de software</dd>
+      <dt>STLC</dt><dd>Software Testing Life Cycle — ciclo de vida de pruebas de software</dd>
+      <dt>POM</dt><dd>Page Object Model — patrón de diseño para automatización de pruebas web</dd>
+      <dt>BDD / TDD / ATDD</dt><dd>Behavior / Test / Acceptance Test Driven Development</dd>
+      <dt>CRUD</dt><dd>Create, Read, Update, Delete</dd>
+      <dt>SQuaRE</dt><dd>System and Software Quality Requirements and Evaluation (ISO 25000)</dd>
+      <dt>OWASP</dt><dd>Marco de referencia de vulnerabilidades de seguridad web</dd>
+      <dt>ETL</dt><dd>Extract, Transform, Load</dd>
+    </dl>
+    <a class="back-top" href="#u1">▲ volver al inicio</a>
+  </section>
+
+</main>
+
+<script>
+const EXAM_REAL = [
+  {
+    "pregunta": "Indica cuáles de los siguientes son niveles de prueba:",
+    "opciones": [
+      "Prueba de caja blanca, prueba de caja negra, prueba asociadas al cambio",
+      "Prueba de sistema, prueba de aceptación, prueba de componente, prueba de integración.",
+      "Prueba automatizadas, pruebas de componente, pruebas de sistema, pruebas exploratorias",
+      "Pruebas unitarias, pruebas automatizadas, pruebas de caja blanca"
+    ],
+    "correctas": [
+      "Prueba de sistema, prueba de aceptación, prueba de componente, prueba de integración."
+    ],
+    "explicacion": "Los 4 niveles de prueba son Componente, Integración, Sistema y Aceptación. La opción a confunde niveles con técnicas (caja blanca/negra) y con un tipo de prueba (asociada al cambio). La c mezcla automatización y testing exploratorio (prácticas) con niveles. La d mezcla pruebas unitarias y automatizadas (prácticas) con caja blanca (técnica); ninguna de las tres es un nivel de prueba."
+  },
+  {
+    "pregunta": "Selecciona las opciones que representan un beneficio de la independencia de los probadores.",
+    "opciones": [
+      "Encuentran diferentes tipos de fallos.",
+      "Probadores independientes pueden ser cuello de botella.",
+      "Falta de colaboración entre equipos y feedback tardío.",
+      "Verifican, cuestionan y refutan suposiciones hechas durante el desarrollo."
+    ],
+    "correctas": [
+      "Encuentran diferentes tipos de fallos.",
+      "Verifican, cuestionan y refutan suposiciones hechas durante el desarrollo."
+    ],
+    "explicacion": "Los beneficios son: encontrar distintos tipos de fallos por tener una perspectiva externa al desarrollo, y poder cuestionar/refutar suposiciones del desarrollo sin estar condicionados por haber participado en él. Ser cuello de botella y la falta de colaboración con feedback tardío son, en cambio, las DESVENTAJAS de la independencia, no beneficios."
+  },
+  {
+    "pregunta": "¿Cuáles son consideradas buenas prácticas de Accesibilidad Digital? (Seleccione todas las que apliquen)",
+    "opciones": [
+      "Utilizar combinaciones de colores que tengan un buen contraste.",
+      "Utilizar el teclado como alternativa al ratón.",
+      "Proporcionar textos alternativos en las imágenes.",
+      "Evitar contenido que pueda causar convulsiones (ej. animaciones intermitentes).",
+      "Limitar el número de resultados devueltos por las consultas de base de datos."
+    ],
+    "correctas": [
+      "Utilizar combinaciones de colores que tengan un buen contraste.",
+      "Utilizar el teclado como alternativa al ratón.",
+      "Proporcionar textos alternativos en las imágenes.",
+      "Evitar contenido que pueda causar convulsiones (ej. animaciones intermitentes)."
+    ],
+    "explicacion": "Buen contraste de colores, navegación por teclado, textos alternativos en imágenes y evitar animaciones que generen convulsiones son buenas prácticas de accesibilidad reconocidas. Limitar la cantidad de resultados que devuelve una consulta a la base de datos es una práctica de optimización de PERFORMANCE (tras un test de estrés), no de accesibilidad."
+  },
+  {
+    "pregunta": "Selecciona una o varias características relacionadas con las pruebas de concepto:",
+    "opciones": [
+      "Permiten identificar fortalezas y debilidades de la herramienta utilizada en la POC",
+      "Permite definir un proceso de uso de la misma (para posteriores capacitaciones en caso que se adopte en la organización)",
+      "Permiten promover en la organización la adopción de las herramientas utilizadas en la misma",
+      "Permiten capacitar a los automatizadores en el uso de las herramientas",
+      "Permiten obtener conocimiento de las herramientas utilizadas en la POC.",
+      "Permiten evaluar costo-beneficio en su potencial adopción"
+    ],
+    "correctas": [
+      "Permiten identificar fortalezas y debilidades de la herramienta utilizada en la POC",
+      "Permite definir un proceso de uso de la misma (para posteriores capacitaciones en caso que se adopte en la organización)",
+      "Permiten obtener conocimiento de las herramientas utilizadas en la POC.",
+      "Permiten evaluar costo-beneficio en su potencial adopción"
+    ],
+    "explicacion": "Una Prueba de Concepto (POC) permite: identificar fortalezas y debilidades de la herramienta, definir un proceso de uso para futuras capacitaciones, obtener conocimiento de la herramienta en contexto real y evaluar el costo-beneficio de adoptarla. Promover la adopción en la organización es una CONSECUENCIA de una POC exitosa, no su objetivo. Capacitar a los automatizadores es una actividad POSTERIOR, una vez decidida la adopción — no es parte de la POC en sí."
+  },
+  {
+    "pregunta": "Con respecto a la definición y gestión de datos de pruebas, ¿qué afirmación es correcta?",
+    "opciones": [
+      "La infraestructura exclusiva para pruebas es innecesaria.",
+      "El éxito de las pruebas no depende de la utilización de datos correctos.",
+      "Los datos de prueba deben ser siempre datos reales de producción.",
+      "El software puede ser funcionalmente correcto, pero los datos incorrectos pueden hacerlo fallar."
+    ],
+    "correctas": [
+      "El software puede ser funcionalmente correcto, pero los datos incorrectos pueden hacerlo fallar."
+    ],
+    "explicacion": "El material es explícito: el software puede ser funcionalmente correcto, pero los datos incorrectos pueden hacerlo fallar — por eso el éxito de las pruebas depende de tener datos correctos. Las otras opciones niegan justamente eso, o afirman que los datos deben ser siempre de producción (no es así: pueden generarse con scripts) o que la infraestructura exclusiva de pruebas es innecesaria (se recomienda tenerla)."
+  },
+  {
+    "pregunta": "¿Cuáles de las siguientes son técnicas de prueba de Caja Negra?",
+    "opciones": [
+      "Prueba exploratoria Ad Hoc",
+      "Cobertura de Sentencia",
+      "Tabla de decisión",
+      "Valores Frontera",
+      "Partición de equivalencia",
+      "Casos de uso"
+    ],
+    "correctas": [
+      "Tabla de decisión",
+      "Valores Frontera",
+      "Partición de equivalencia",
+      "Casos de uso"
+    ],
+    "explicacion": "Tabla de decisión, valores frontera, partición de equivalencia y casos de uso son técnicas de caja negra: evalúan entradas y salidas sin mirar el código interno. La cobertura de sentencia es caja BLANCA (analiza el código). La prueba exploratoria Ad Hoc es una técnica basada en la EXPERIENCIA, no una técnica de caja negra formal."
+  },
+  {
+    "pregunta": "Seleccione la descripción correcta sobre Quality Assurance (QA).",
+    "opciones": [
+      "Se trabaja sobre el producto de software ejecutándose.",
+      "Su responsabilidad principal recae en los testers y tiene un impacto inmediato.",
+      "Es Proactivo, enfocado en procesos y en la prevención de defectos.",
+      "Es Reactivo, ocurre al final del desarrollo y se enfoca en el producto final."
+    ],
+    "correctas": [
+      "Es Proactivo, enfocado en procesos y en la prevención de defectos."
+    ],
+    "explicacion": "QA es proactivo, continuo, enfocado en procesos y en la prevención de defectos, e involucra a todo el equipo con impacto a largo plazo. Las otras tres opciones describen exactamente al Control de Calidad (QC): trabajar sobre el producto en ejecución con impacto inmediato y responsabilidad principal de los testers, siendo reactivo y enfocado en el producto final."
+  },
+  {
+    "pregunta": "Según la definición de Cem Kaner (1983), ¿qué aspectos enfatiza el Testing Exploratorio?",
+    "opciones": [
+      "La ejecución automática de pruebas predefinidas.",
+      "La estricta adhesión a la documentación formal.",
+      "El reporte exclusivo de caminos no recorridos.",
+      "La libertad personal y la responsabilidad del tester."
+    ],
+    "correctas": [
+      "La libertad personal y la responsabilidad del tester."
+    ],
+    "explicacion": "Kaner definió el testing exploratorio como un estilo que enfatiza fuertemente la libertad personal y la responsabilidad del tester como individuo. No se basa en ejecutar pruebas predefinidas (eso es testing tradicional con guion), ni en adherirse estrictamente a documentación formal (brilla justamente cuando esa documentación escasea), ni se limita a reportar solo caminos no recorridos."
+  },
+  {
+    "pregunta": "¿Qué formato de datos suelen utilizar las API REST por ser ligero y fácil de leer?",
+    "opciones": [
+      "XML (Extensible Markup Language)",
+      "YAML (YAML Ain't Markup Language)",
+      "JSON (JavaScript Object Notation)",
+      "HTML (HyperText Markup Language)"
+    ],
+    "correctas": [
+      "JSON (JavaScript Object Notation)"
+    ],
+    "explicacion": "JSON es el formato preferido por las API REST por su sintaxis simple, legibilidad humana y bajo peso. XML también puede usarse en REST pero es más pesado. YAML se usa típicamente para archivos de configuración, no para el intercambio de datos en runtime. HTML es el lenguaje de marcado de páginas web, no un formato de intercambio de datos entre APIs."
+  },
+  {
+    "pregunta": "¿Cuáles son criterios utilizados para la clasificación de las herramientas de prueba?",
+    "opciones": [
+      "Por la complejidad del lenguaje de programación utilizado",
+      "Modelo de concesión de licencias",
+      "Por Objetivo",
+      "Tecnología",
+      "Por Precio"
+    ],
+    "correctas": [
+      "Modelo de concesión de licencias",
+      "Por Objetivo",
+      "Tecnología",
+      "Por Precio"
+    ],
+    "explicacion": "Las herramientas de prueba se clasifican por Objetivo (el propósito dentro del ciclo de testing), por Tecnología, por Modelo de concesión de licencias y por Precio — los cuatro son criterios válidos según el material del curso. La complejidad del lenguaje de programación utilizado no figura como criterio de clasificación."
+  },
+  {
+    "pregunta": "Indica cuál de las siguientes son algunas de las actividades del proceso de pruebas:",
+    "opciones": [
+      "Planificación, Análisis, diseño, Ejecución, compleción, Seguimiento y Control, Implementación.",
+      "Ejecución de producto desplegado, Implementación de producto en ambiente productivo, despliegue de producto.",
+      "Planificación de historias de usuario, análisis de requerimientos del cliente, diseño de casos de prueba, automatización de pruebas.",
+      "Planificación, Ejecución, compleción, Implementación, despliegue de producto a ambiente de pruebas, análisis del feedback luego de las pruebas de aceptación."
+    ],
+    "correctas": [
+      "Planificación, Análisis, diseño, Ejecución, compleción, Seguimiento y Control, Implementación."
+    ],
+    "explicacion": "Las actividades del proceso de pruebas son: Planificación, Análisis, Diseño, Implementación, Ejecución, Compleción y Seguimiento y Control. La opción b describe actividades de operaciones/release (desplegar a producción), no del proceso de pruebas. La c mezcla actividades de gestión de producto (historias de usuario, requerimientos del cliente). La d agrega pasos que no figuran como fases formales (despliegue a ambiente de pruebas, análisis de feedback de aceptación)."
+  },
+  {
+    "pregunta": "Elija las características que describen el estilo Ad-hoc de Testing Exploratorio:",
+    "opciones": [
+      "Es potenciado por el conocimiento de técnicas formales como las particiones de equivalencia.",
+      "Es una exploración \"libre\" de las funcionalidades.",
+      "Los caminos no recorridos o no evidenciados se pierden.",
+      "Se utiliza sin pensar en orden ni cobertura."
+    ],
+    "correctas": [
+      "Es una exploración \"libre\" de las funcionalidades.",
+      "Los caminos no recorridos o no evidenciados se pierden.",
+      "Se utiliza sin pensar en orden ni cobertura."
+    ],
+    "explicacion": "El estilo Ad-hoc es una exploración libre de las funcionalidades, sin pensar en orden ni cobertura, por lo que los caminos no recorridos o no evidenciados se pierden. Estar 'potenciado por el conocimiento de técnicas formales como las particiones de equivalencia' describe, en cambio, al estilo Basado en Estrategias, no al Ad-hoc."
+  },
+  {
+    "pregunta": "La prueba de casos de uso se centra en las interacciones entre dos elementos clave. ¿Cuáles son estos elementos?",
+    "opciones": [
+      "Actores",
+      "Valores mínimos y máximos de secuencias",
+      "Sentencias ejecutables del código",
+      "Sujetos"
+    ],
+    "correctas": [
+      "Actores",
+      "Sujetos"
+    ],
+    "explicacion": "La prueba de casos de uso evalúa la interacción entre Actores (quien o qué inicia la acción: usuario, hardware externo, otro sistema) y Sujetos (el sistema o componente al que se aplica el caso de uso). 'Valores mínimos y máximos de secuencias' describe valores frontera, y 'sentencias ejecutables del código' describe cobertura de sentencia (caja blanca); ninguna de las dos pertenece a la técnica de casos de uso."
+  },
+  {
+    "pregunta": "¿Cuáles de las siguientes son tipos específicos de pruebas de stress o rendimiento mencionadas en el conjunto de pruebas? (Seleccione todas las que apliquen)",
+    "opciones": [
+      "Prueba de Volumen",
+      "Prueba de resistencia",
+      "Prueba de rendimiento del código",
+      "Pruebas de Carga",
+      "Pruebas funcionales de caja negra"
+    ],
+    "correctas": [
+      "Prueba de Volumen",
+      "Prueba de resistencia",
+      "Prueba de rendimiento del código",
+      "Pruebas de Carga"
+    ],
+    "explicacion": "Volumen, resistencia, rendimiento del código y carga son los tipos específicos de pruebas de stress/rendimiento del curso. Las pruebas funcionales de caja negra son pruebas FUNCIONALES (evalúan el QUÉ hace el sistema), mientras que las de stress son NO FUNCIONALES (evalúan el comportamiento bajo carga)."
+  },
+  {
+    "pregunta": "Seleccione todos los métodos estándar utilizados en las API REST para realizar operaciones sobre recursos:",
+    "opciones": [
+      "DELETE",
+      "POST",
+      "CONNECT",
+      "SOAP",
+      "GET",
+      "PUT"
+    ],
+    "correctas": [
+      "DELETE",
+      "POST",
+      "GET",
+      "PUT"
+    ],
+    "explicacion": "Los métodos estándar de una API REST para operar sobre recursos son GET, POST, PUT y DELETE (junto con PATCH). CONNECT es un método HTTP de bajo nivel para túneles de red, no para manipular recursos de una API. SOAP no es un método HTTP, es un protocolo de comunicación alternativo a REST que usa XML."
+  },
+  {
+    "pregunta": "Indique cuales de las siguientes son pruebas exclusivas de videojuegos:",
+    "opciones": [
+      "Pruebas de la dinámica del juego",
+      "Prueba de localización, multilenguaje, adaptación cultural.",
+      "Prueba de sonido (música, efectos, voces, conversaciones, ambientes)",
+      "Pruebas de rendimiento",
+      "Pruebas funcionales",
+      "Pruebas de controladores (joystick, volante, pantalla táctil, etc)"
+    ],
+    "correctas": [
+      "Pruebas de la dinámica del juego",
+      "Prueba de localización, multilenguaje, adaptación cultural.",
+      "Prueba de sonido (música, efectos, voces, conversaciones, ambientes)",
+      "Pruebas de controladores (joystick, volante, pantalla táctil, etc)"
+    ],
+    "explicacion": "Son pruebas exclusivas de videojuegos: la dinámica del juego, localización/multilenguaje/adaptación cultural, sonido (música, efectos, voces) y controladores (joystick, volante, táctil). Las pruebas funcionales y de rendimiento son estándares universales que aplican a cualquier tipo de software, no son exclusivas del gaming."
+  },
+  {
+    "pregunta": "Las Suites de Prueba (Test Suites) agrupan casos de prueba relacionados por algún criterio. ¿Qué tipos de suites se mencionaron durante el curso?",
+    "opciones": [
+      "Funcionalidad",
+      "Integración",
+      "Regresión",
+      "Smoke",
+      "Performance"
+    ],
+    "correctas": [
+      "Funcionalidad",
+      "Regresión",
+      "Smoke",
+      "Performance"
+    ],
+    "explicacion": "Las 4 suites mencionadas en el curso son: Funcionalidad, Regresión, Smoke y Performance. La Integración es un NIVEL de prueba, no un tipo de suite."
+  },
+  {
+    "pregunta": "¿Cuáles son objetivos clave de la prueba de Stress? (Seleccione todas las que apliquen)",
+    "opciones": [
+      "Optimizar el rendimiento del sistema (ej. configuración de servidores, uso de caché).",
+      "Evaluar la capacidad de recuperación del sistema.",
+      "Determinar si se cumple la corrección funcional de los procesos de negocio.",
+      "Validar la confiabilidad del sistema para salir a producción.",
+      "Identificar los límites del sistema."
+    ],
+    "correctas": [
+      "Optimizar el rendimiento del sistema (ej. configuración de servidores, uso de caché).",
+      "Evaluar la capacidad de recuperación del sistema.",
+      "Validar la confiabilidad del sistema para salir a producción.",
+      "Identificar los límites del sistema."
+    ],
+    "explicacion": "El Test de Stress busca optimizar el rendimiento (configuración de servidores, caché), evaluar la capacidad de recuperación ante caídas, validar la confiabilidad para producción e identificar los límites del sistema. Determinar si se cumple la corrección funcional de los procesos de negocio es objetivo de las pruebas FUNCIONALES, no del stress testing."
+  },
+  {
+    "pregunta": "¿Cuál es la mejor definición de los Servicios de API?",
+    "opciones": [
+      "Una base de datos especializada que solo puede ser consultada por medio de comandos SQL estandarizados.",
+      "Un lenguaje de programación utilizado específicamente para desarrollar aplicaciones web y móviles.",
+      "Es un protocolo de comunicación basado exclusivamente en mensajes XML para el intercambio de datos entre servidores.",
+      "Son conjuntos de reglas y protocolos que permiten que diferentes aplicaciones se comuniquen entre sí, facilitando la integración de sistemas."
+    ],
+    "correctas": [
+      "Son conjuntos de reglas y protocolos que permiten que diferentes aplicaciones se comuniquen entre sí, facilitando la integración de sistemas."
+    ],
+    "explicacion": "Las APIs son conjuntos de reglas y protocolos que permiten que diferentes aplicaciones se comuniquen entre sí, facilitando la integración de sistemas. Las otras opciones confunden API con una base de datos SQL, con un lenguaje de programación, o la limitan a un protocolo exclusivamente XML (eso describiría parcialmente a SOAP, no a las APIs en general)."
+  },
+  {
+    "pregunta": "¿Cuáles de los siguientes son elementos que estructuran un Caso de Prueba detallado?",
+    "opciones": [
+      "Resultados Esperados",
+      "Defectos asociados",
+      "Resultados Obtenidos",
+      "Presupuesto estimado",
+      "Título",
+      "Paso a paso"
+    ],
+    "correctas": [
+      "Resultados Esperados",
+      "Título",
+      "Paso a paso"
+    ],
+    "explicacion": "Un caso de prueba, al diseñarse, incluye: Título, Resultados Esperados y Paso a paso. Los 'Resultados Obtenidos' y los 'Defectos asociados' se registran durante la EJECUCIÓN (Test Run), no al diseñar el caso. El 'Presupuesto estimado' pertenece al Plan de Pruebas, no a la estructura de un caso de prueba individual."
+  },
+  {
+    "pregunta": "Las herramientas de prueba intrusivas son aquellas que:",
+    "opciones": [
+      "Facilitan la escritura de casos de prueba a través de templates específicos",
+      "Permiten la escritura de casos de prueba en el código automatizado",
+      "Afectan el resultado de las pruebas"
+    ],
+    "correctas": [
+      "Afectan el resultado de las pruebas"
+    ],
+    "explicacion": "Una herramienta intrusiva es aquella que, por su forma de operar, afecta o modifica el resultado de las pruebas (por ejemplo, instrumentar el código cambia su comportamiento en ejecución). Facilitar la escritura de casos con templates o permitir escribirlos en código automatizado son funciones de herramientas de gestión o automatización, pero no definen la intrusividad."
+  },
+  {
+    "pregunta": "¿Cuáles de las siguientes son características del sistema evaluadas por las pruebas no funcionales? (Seleccione todas las que apliquen)",
+    "opciones": [
+      "Usabilidad",
+      "Requerimientos funcionales del usuario",
+      "Performance (carga, concurrencia, tiempos de respuesta)",
+      "Seguridad"
+    ],
+    "correctas": [
+      "Usabilidad",
+      "Performance (carga, concurrencia, tiempos de respuesta)",
+      "Seguridad"
+    ],
+    "explicacion": "Las pruebas no funcionales evalúan CÓMO DE BIEN se comporta el sistema: usabilidad, performance (carga, concurrencia, tiempos de respuesta) y seguridad. Los 'requerimientos funcionales del usuario' son el objeto de las pruebas FUNCIONALES, que evalúan el QUÉ hace el sistema."
+  },
+  {
+    "pregunta": "Selecciona algunas de las actividades que se son parte de la elaboración del Plan de Pruebas.",
+    "opciones": [
+      "Ejecución de casos de prueba.",
+      "Definir alcance, objetivos y riesgos.",
+      "Documentación y nivel de detalle de los reportes asociados a las pruebas.",
+      "Definir calendario de pruebas."
+    ],
+    "correctas": [
+      "Definir alcance, objetivos y riesgos.",
+      "Documentación y nivel de detalle de los reportes asociados a las pruebas.",
+      "Definir calendario de pruebas."
+    ],
+    "explicacion": "El Plan de Pruebas define: alcance/objetivos/riesgos, el calendario de pruebas, y el nivel de documentación/detalle de los reportes. La ejecución de los casos de prueba pertenece a la fase de EJECUCIÓN, que es posterior e independiente de la planificación."
+  },
+  {
+    "pregunta": "Indica cuáles de los siguientes son prácticas de testing Agil:",
+    "opciones": [
+      "BDD, Automatización de pruebas unitarias",
+      "TDD, ATTD, Testing exploratorio, Automatización de pruebas de regresión",
+      "BDD, TDD, Pruebas de caja negra",
+      "Pruebas de componentes, pruebas de aceptación del usuario"
+    ],
+    "correctas": [
+      "BDD, Automatización de pruebas unitarias",
+      "TDD, ATTD, Testing exploratorio, Automatización de pruebas de regresión"
+    ],
+    "explicacion": "Son prácticas de testing ágil: BDD y automatización de pruebas unitarias (opción a), y TDD, ATDD, testing exploratorio y automatización de regresión (opción b). La opción c incluye 'pruebas de caja negra', que es una técnica de diseño, no una práctica ágil. La d nombra niveles de prueba (componentes, aceptación del usuario), no metodologías ágiles."
+  },
+  {
+    "pregunta": "¿Cuál es el objetivo principal de la técnica de Partición de Equivalencia?",
+    "opciones": [
+      "Documentar reglas de negocio para probar combinaciones",
+      "Considerar valores mínimos y máximos",
+      "Dividir los datos de entrada válidos en particiones que producen la misma salida"
+    ],
+    "correctas": [
+      "Dividir los datos de entrada válidos en particiones que producen la misma salida"
+    ],
+    "explicacion": "La Partición de Equivalencia divide los datos de entrada válidos en particiones que producen la misma salida, permitiendo elegir un representante por partición. 'Documentar reglas de negocio para probar combinaciones' describe la Tabla de Decisión. 'Considerar valores mínimos y máximos' describe el Análisis de Valores Frontera, que es una extensión de la partición, no la partición en sí."
+  },
+  {
+    "pregunta": "Indica cuál de los siguientes enunciados corresponden a la clasificación completa de tipos de prueba:",
+    "opciones": [
+      "Funcional, Automatizadas, Pruebas de componente",
+      "Funcional, No funcional, de Caja Negra, Asociada al cambio",
+      "Funcional, No funcional, de Caja Blanca, Asociada al cambio"
+    ],
+    "correctas": [
+      "Funcional, No funcional, de Caja Blanca, Asociada al cambio"
+    ],
+    "explicacion": "Los 4 tipos de prueba son: Funcional, No funcional, de Caja Blanca y Asociada al cambio. La opción a mezcla 'Automatizadas' (práctica) y 'Pruebas de componente' (nivel) con un tipo real. La b reemplaza Caja Blanca por Caja Negra, que es una técnica de diseño, no un tipo de prueba."
+  },
+  {
+    "pregunta": "Seleccione todos los enunciados que representan principios fundamentales de la prueba de software.",
+    "opciones": [
+      "La prueba exhaustiva es imposible",
+      "Los defectos suelen encontrarse diseminados por todas las funcionalidades de la aplicación",
+      "La prueba temprana ahorra tiempo y dinero",
+      "La prueba depende del contexto",
+      "La prueba muestra la presencia de defectos, nunca su ausencia",
+      "La ausencia de errores es una garantía total de calidad"
+    ],
+    "correctas": [
+      "La prueba exhaustiva es imposible",
+      "La prueba temprana ahorra tiempo y dinero",
+      "La prueba depende del contexto",
+      "La prueba muestra la presencia de defectos, nunca su ausencia"
+    ],
+    "explicacion": "Son principios oficiales: la prueba exhaustiva es imposible, la prueba temprana ahorra tiempo y dinero, la prueba depende del contexto, y la prueba muestra la presencia de defectos pero nunca su ausencia. 'Los defectos diseminados por todas las funcionalidades' contradice el principio real de AGRUPAMIENTO de defectos (se concentran, no se dispersan). 'La ausencia de errores es una garantía total de calidad' contradice directamente el principio de que la ausencia de errores es una FALACIA."
+  },
+  {
+    "pregunta": "¿Qué conceptos de arquitectura son característicos de la época actual, en contraste con las arquitecturas de 1990? (Seleccione tres opciones correctas)",
+    "opciones": [
+      "Microservicios",
+      "Contenedores",
+      "3 Capas",
+      "Computación en la nube",
+      "Monolíticos"
+    ],
+    "correctas": [
+      "Microservicios",
+      "Contenedores",
+      "Computación en la nube"
+    ],
+    "explicacion": "Microservicios, contenedores y computación en la nube son los conceptos característicos de la arquitectura actual. La arquitectura de 3 Capas y los sistemas Monolíticos son los paradigmas tradicionales de los años 90 que contrastan con la arquitectura moderna, no representan la época actual."
+  },
+  {
+    "pregunta": "Seleccione los aspectos de seguridad que proporciona el uso de HTTPS:",
+    "opciones": [
+      "Cifrado de datos para impedir que terceros puedan leer la información intercambiada.",
+      "Autenticación mediante certificados digitales.",
+      "Rate Limiting para prevenir ataques DDoS.",
+      "Integridad, asegurando que los datos no se alteraron durante la transmisión.",
+      "Tokenización de información sensible."
+    ],
+    "correctas": [
+      "Cifrado de datos para impedir que terceros puedan leer la información intercambiada.",
+      "Autenticación mediante certificados digitales.",
+      "Integridad, asegurando que los datos no se alteraron durante la transmisión."
+    ],
+    "explicacion": "HTTPS aporta cifrado de los datos en tránsito, autenticación mediante certificados digitales emitidos por una autoridad certificadora, e integridad (los datos no se alteran durante la transmisión). El Rate Limiting es un control a nivel de arquitectura de servidor, no algo que provea HTTPS. La tokenización de información sensible es una práctica de capa de aplicación, independiente del protocolo de transporte."
+  },
+  {
+    "pregunta": "Seleccione los objetivos principales de las herramientas de prueba:",
+    "opciones": [
+      "Ofrecer alternativas a pruebas manuales que solo son viables mediante la automatización.",
+      "Mejorar la eficiencia de actividades de prueba manuales en el proceso.",
+      "Mejorar la calidad en general en actividades de prueba: consistencia de información y reproducibilidad de defectos.",
+      "Garantizar que todo el código del software no contenga defectos."
+    ],
+    "correctas": [
+      "Ofrecer alternativas a pruebas manuales que solo son viables mediante la automatización.",
+      "Mejorar la eficiencia de actividades de prueba manuales en el proceso.",
+      "Mejorar la calidad en general en actividades de prueba: consistencia de información y reproducibilidad de defectos."
+    ],
+    "explicacion": "Los objetivos de las herramientas de prueba son: ofrecer alternativas a pruebas manuales que solo son viables mediante automatización, mejorar la eficiencia de las actividades manuales, y mejorar la calidad general (consistencia de información y reproducibilidad de defectos). 'Garantizar que todo el código no contenga defectos' es una afirmación imposible que contradice el principio de que la prueba muestra presencia de defectos, nunca su ausencia."
+  }
+];
+
+function initExamReal() {
+  const container = document.getElementById('examen-real-list');
+  if (!container) return;
+  EXAM_REAL.forEach((q, idx) => {
+    const tipo = q.correctas.length > 1 ? 'multi' : 'single';
+    const li = document.createElement('li');
+    li.className = 'qa-interactive';
+
+    const p = document.createElement('p');
+    p.className = 'qa-question';
+    p.textContent = (idx + 1) + '. ' + q.pregunta;
+    li.appendChild(p);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'options';
+    li.appendChild(optsDiv);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    li.appendChild(feedback);
+
+    const explanation = document.createElement('p');
+    explanation.className = 'qa-exp qa-exp-hidden';
+    explanation.innerHTML = '<strong>Por qué:</strong> ' + q.explicacion;
+    li.appendChild(explanation);
+
+    if (tipo === 'single') {
+      q.opciones.forEach(op => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.textContent = op;
+        btn.addEventListener('click', () => {
+          if (li.dataset.answered) return;
+          li.dataset.answered = '1';
+          const correcta = q.correctas.includes(op);
+          optsDiv.querySelectorAll('.option-btn').forEach(b => {
+            b.disabled = true;
+            if (q.correctas.includes(b.textContent)) b.classList.add('correct');
+          });
+          if (!correcta) btn.classList.add('incorrect');
+          feedback.textContent = correcta ? 'Correcto.' : 'Incorrecto. La opción correcta está marcada en verde.';
+          feedback.className = 'feedback ' + (correcta ? 'correct-text' : 'incorrect-text');
+          explanation.classList.remove('qa-exp-hidden');
+        });
+        optsDiv.appendChild(btn);
+      });
+    } else {
+      const seleccionadas = new Set();
+      q.opciones.forEach(op => {
+        const div = document.createElement('div');
+        div.className = 'option-check';
+        div.textContent = op;
+        div.addEventListener('click', () => {
+          if (div.classList.contains('locked')) return;
+          if (seleccionadas.has(op)) {
+            seleccionadas.delete(op);
+            div.classList.remove('selected');
+          } else {
+            seleccionadas.add(op);
+            div.classList.add('selected');
+          }
+          confirmBtn.disabled = seleccionadas.size === 0;
+        });
+        optsDiv.appendChild(div);
+      });
+
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'confirm-btn';
+      confirmBtn.textContent = 'Comprobar selección';
+      confirmBtn.disabled = true;
+      confirmBtn.addEventListener('click', () => {
+        if (li.dataset.answered) return;
+        li.dataset.answered = '1';
+        confirmBtn.disabled = true;
+        const correctSet = new Set(q.correctas);
+        const exacto = seleccionadas.size === correctSet.size && [...seleccionadas].every(s => correctSet.has(s));
+
+        let aciertos = 0, errores = 0, faltantes = 0;
+        optsDiv.querySelectorAll('.option-check').forEach(div => {
+          div.classList.add('locked');
+          const op = div.textContent;
+          const sel = seleccionadas.has(op);
+          const corr = correctSet.has(op);
+          div.classList.remove('selected');
+          if (sel && corr) { div.classList.add('check-correct'); aciertos++; }
+          else if (sel && !corr) { div.classList.add('check-incorrect'); errores++; }
+          else if (!sel && corr) { div.classList.add('check-missed'); faltantes++; }
+        });
+
+        if (exacto) {
+          feedback.textContent = 'Correcto: seleccionaste exactamente las ' + correctSet.size + ' opciones correctas.';
+        } else {
+          let detalle = 'Incorrecto. Marcaste ' + aciertos + ' de ' + correctSet.size + ' opciones correctas';
+          if (errores > 0) detalle += ', y ' + errores + ' incorrecta' + (errores > 1 ? 's' : '') + ' de más';
+          if (faltantes > 0) detalle += ', te faltó marcar ' + faltantes;
+          detalle += '. Verde = correctas · Rojo = incorrectas elegidas · Amarillo = correctas omitidas.';
+          feedback.textContent = detalle;
+        }
+        feedback.className = 'feedback ' + (exacto ? 'correct-text' : 'incorrect-text');
+        explanation.classList.remove('qa-exp-hidden');
+      });
+      optsDiv.appendChild(confirmBtn);
+    }
+
+    container.appendChild(li);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initExamReal);
+</script>
+</body>
+</html>
